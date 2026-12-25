@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI Engineering course notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f0;--card:#fffdf9;--ink:#2b2a27;--soft:#66625a;--line:#e8e1d2;--accent:#1f6f68;--accent-soft:#e3f1ee;--code:#f3efe4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Atkinson Hyperlegible",Verdana,sans-serif}
+a{color:var(--accent)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.25}
+h1{font-size:clamp(2rem,6vw,3rem);margin:.2em 0}
+h2{font-size:1.9rem;margin:0 0 .3em}
+h3{font-size:1.28rem;margin:2.2em 0 .5em;padding-top:.4em}
+.layout{display:grid;grid-template-columns:270px minmax(0,820px);gap:36px;max-width:1170px;margin:auto;padding:24px 16px 80px;justify-content:center}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:.88rem;line-height:1.45}
+nav summary{font-weight:700;cursor:pointer;padding:8px 0}
+nav a{display:block;text-decoration:none;color:var(--soft);padding:6px 10px;border-radius:8px}
+nav a:hover,nav a.on{background:var(--accent-soft);color:var(--accent)}
+.bar{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0;z-index:9}
+main{min-width:0}
+.hero,section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px clamp(18px,4vw,46px);margin-bottom:28px;box-shadow:0 2px 12px rgba(90,70,30,.05)}
+section{border-top:6px solid var(--c,var(--accent))}
+.world{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--accent))}
+.lead{font-size:1.1rem;color:var(--soft)}
+.ts{display:inline-block;font:600 .74rem "JetBrains Mono",monospace;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px;text-decoration:none;vertical-align:middle;margin-right:8px;cursor:pointer;border:0}
+.box{border-radius:12px;padding:14px 18px;margin:18px 0;border:1px solid}
+.box>b:first-child{display:block;margin-bottom:2px}
+.word{background:#eef4fd;border-color:#cfdff5}
+.like{background:#fdf3e1;border-color:#f1ddb4}
+.warn{background:#fdecea;border-color:#f3cbc5}
+.keep{background:#ecf6e8;border-color:#cbe3c0}
+.box p{margin:.35em 0}
+code{font:.86em "JetBrains Mono",Menlo,monospace;background:var(--code);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.code{position:relative;margin:18px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto;font-size:.8rem;line-height:1.6;margin:0}
+td code{overflow-wrap:normal}
+pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
+.copy{position:absolute;top:8px;right:8px;font:600 .72rem sans-serif;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--soft)}
+.c{color:#6f6a5c;font-style:italic}.s{color:#8a4b08}.k{color:#7b2d8e;font-weight:600}
+.table{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;font-size:.88rem;line-height:1.35}
+.flow span{background:#fff;border:2px solid var(--c,var(--accent));border-radius:10px;padding:9px 13px;text-align:center}
+.flow i{font-style:normal;color:var(--soft);font-size:1.2rem}
+.done{display:block;margin-top:28px;padding:12px 16px;border:1px dashed var(--line);border-radius:10px;cursor:pointer;font-size:.92rem}
+input[type=text],input[type=search]{font:inherit;font-size:.95rem;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:0;color:var(--soft)}
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0;background:#fff}
+details.q summary{cursor:pointer;font-weight:700}
+@media(max-width:920px){.layout{display:block}nav{position:static;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin-bottom:20px;max-height:none}body{font-size:17px}}
+@media print{nav,.bar,.copy,.done,#vidbox{display:none}.layout{display:block}section{box-shadow:none}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="layout">
+
+<nav>
+<details id="toc" open>
+<summary>Contents</summary>
+<a href="#start">How to use these notes</a>
+<a href="#setup">0 · Setup</a>
+<a href="#p1">1 · Chatbot</a>
+<a href="#p2">2 · Classifier (no LLM)</a>
+<a href="#p3">3 · Embeddings &amp; search</a>
+<a href="#p4">4 · RAG</a>
+<a href="#p5">5 · Agents &amp; MCP</a>
+<a href="#p6">6 · Prompts &amp; structured output</a>
+<a href="#p7">7 · Memory</a>
+<a href="#p8">8 · Middleware</a>
+<a href="#p9">9 · LangGraph</a>
+<a href="#p10">10 · Multi-agent</a>
+<a href="#cheat">Cheat sheet</a>
+<a href="#quiz">Test yourself</a>
+<a href="#glossary">Glossary</a>
+</details>
+</nav>
+
+<main>
+
+<div class="hero" id="start">
+<span class="world">NeonLearn · 10 projects · about 8½ hours</span>
+<h1>AI Engineering, in plain English</h1>
+<p class="lead">Study notes that follow the video in order, so you can read along while watching and come back later to look things up.</p>
+<div class="box like" id="vidbox">
+<b>Make the timestamps clickable</b>
+<p>Paste the YouTube link of the course here. Every <button class="ts" type="button">0:00</button> badge will then open the video at that moment. Without a link, clicking a badge copies the time.</p>
+<input type="text" id="vid" placeholder="https://www.youtube.com/watch?v=..." aria-label="YouTube video link">
+<p id="vidmsg"></p>
+</div>
+<p><b>How to read the coloured boxes</b></p>
+<div class="box word"><b>📘 Hard word</b>A term explained simply.</div>
+<div class="box like"><b>💡 Think of it like this</b>An everyday comparison.</div>
+<div class="box warn"><b>⚠️ Watch out</b>A trap, a mistake, or something my notes add that the video did not say.</div>
+<div class="box keep"><b>✅ Remember</b>The part worth keeping.</div>
+<div class="box warn"><b>About the code</b><p>These notes were made from the spoken transcript, so the code is <b>rebuilt from what was said</b>. It is tidied and has not been run. Libraries change often. If something fails, compare it with the course's GitHub code (linked in the video description) and the library's current docs.</p></div>
+<h3>The journey</h3>
+<div class="table"><table>
+<tr><th>#</th><th>You build</th><th>You learn</th></tr>
+<tr><td>1</td><td>A chatbot</td><td>Calling an LLM, memory, tokens, cost, streaming</td></tr>
+<tr><td>2</td><td>A text classifier</td><td>Few-shot prompts, NLI (no LLM needed)</td></tr>
+<tr><td>3</td><td>Semantic search</td><td>Embeddings and similarity</td></tr>
+<tr><td>4</td><td>A RAG system</td><td>Chunking, vector databases, retrieval</td></tr>
+<tr><td>5</td><td>An AI agent</td><td>Tools, web search, MCP</td></tr>
+<tr><td>6</td><td>Data extractor</td><td>Prompt templates, structured output</td></tr>
+<tr><td>7</td><td>Saved chats</td><td>Checkpointers, PostgreSQL</td></tr>
+<tr><td>8</td><td>Agent customisation</td><td>Middleware, human approval</td></tr>
+<tr><td>9</td><td>Self-improving writer</td><td>LangGraph: state, nodes, edges</td></tr>
+<tr><td>10</td><td>A team of agents</td><td>The supervisor pattern</td></tr>
+</table></div>
+</div>
+
+<!-- SETUP -->
+<section id="setup">
+<span class="world">Before take-off</span>
+<h2>Setting up your computer</h2>
+<p><a class="ts" data-t="4:41"></a>The only thing you need to know beforehand is Python.</p>
+<ol>
+<li><b>VS Code</b> (the editor) from code.visualstudio.com.</li>
+<li><b>Python</b> from python.org. Check it in a terminal with <code>python3</code> (Windows: <code>python</code>).</li>
+<li>Make a project folder and open it with <code>code .</code></li>
+<li><b>VS Code extensions:</b> <i>Python</i> (by Microsoft) and <i>Code Runner</i>.</li>
+<li>Install <code>pylint</code> (points out mistakes) and <code>autopep8</code> (tidies layout). Turn on <i>Format on Save</i>.</li>
+<li>In settings, tick <i>Code Runner: Run In Terminal</i>, or you cannot type input into your program.</li>
+<li>Make a virtual environment with <code>pipenv</code>.</li>
+</ol>
+<div class="code"><pre><code>pip3 install pipenv
+pipenv install          # creates the virtual environment
+pipenv --venv           # prints where it lives</code></pre></div>
+<p>Point both Code Runner (its <i>executorMap</i> setting) and VS Code (<i>Python: Select Interpreter</i>) at the Python inside that folder.</p>
+<div class="box word"><b>📘 Virtual environment</b>A private box of installed packages for one project, so projects don't interfere with each other. <code>pipenv</code> works much like <code>npm</code> does in JavaScript.</div>
+<div class="box word"><b>📘 Linter and formatter</b>A linter is a spell-checker for code. A formatter rearranges spaces and lines so code looks consistent.</div>
+<label class="done"><input type="checkbox" data-k="setup"> I've finished this part</label>
+</section>
+
+<!-- PROJECT 1 -->
+<section id="p1" style="--c:#2f6fb0">
+<span class="world">Project 1 of 10</span>
+<h2>Build a chatbot</h2>
+<p class="lead">The longest stop in the course. Almost everything later rests on it.</p>
+
+<h3><a class="ts" data-t="13:48"></a>A dumb chatbot first</h3>
+<p>Start with a program that takes your text and always replies with the same sentence. You will swap in a real model later.</p>
+<div class="code"><pre><code>def bot(message):
+    answer = "Hello, how can I help you?"
+    return answer
+
+def main():
+    user_input = input("Ask something: ")
+    print(bot(user_input))
+
+if __name__ == "__main__":
+    main()</code></pre></div>
+<div class="box word"><b>📘 <code>if __name__ == "__main__":</code></b>"Only run this when I start this file directly, not when another file imports it."</div>
+
+<h3><a class="ts" data-t="18:33"></a>The words everyone uses</h3>
+<div class="table"><table>
+<tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td><b>AI engineer</b></td><td>Uses ready-made (pre-trained) models to build smart apps. This is what the course teaches.</td></tr>
+<tr><td><b>ML engineer</b></td><td>Builds and trains the models. More maths and research.</td></tr>
+<tr><td><b>NLP</b></td><td>Natural Language Processing: getting computers to understand and write human language.</td></tr>
+<tr><td><b>Transformer</b></td><td>The model design (2017) that transformed NLP. Its key trick is <b>attention</b>: working out which words matter to each other.</td></tr>
+<tr><td><b>LM / LLM</b></td><td>Language model / <b>Large</b> language model, trained on a huge amount of text, mostly from the internet.</td></tr>
+<tr><td><b>LMM</b></td><td>Large <b>Multimodal</b> Model: also handles images, audio, sometimes video.</td></tr>
+</table></div>
+
+<h3><a class="ts" data-t="23:15"></a>What an LLM actually does</h3>
+<p>It predicts the <b>next piece of text</b>, one piece at a time.</p>
+<div class="flow"><span>"Today I am very"</span><i>→</i><span>predicts "tired"</span><i>→</i><span>adds it to the text</span><i>→</i><span>predicts "because"</span><i>↻</i></div>
+<p>A 100-word answer is not produced all at once. It loops until the model produces a special "I'm finished" token.</p>
+<div class="box like"><b>💡 Think of it like this</b>The autocomplete on your phone, but one that has read an enormous library.</div>
+<p>Popular models: GPT (OpenAI), Claude (Anthropic), Gemini, Llama, Mistral, DeepSeek, Qwen.</p>
+
+<h3><a class="ts" data-t="26:57"></a>Hugging Face</h3>
+<p>Think "GitHub for AI". People share <b>models</b>, <b>datasets</b> and <b>Spaces</b> (live demos you can try without your own hardware).</p>
+<ul>
+<li><b>Model card</b>: the model's documentation page (what it is, how it was trained, test scores).</li>
+<li><b>Model identifier</b>: the exact name you copy into code.</li>
+<li><b>Parameters</b>: the numbers inside a model. More usually means more capable, but bigger and hungrier.</li>
+</ul>
+
+<h3><a class="ts" data-t="33:32"></a>Where the model runs, and why Groq</h3>
+<ul>
+<li><b>Paid, closed model</b> (e.g. Claude Sonnet): buy access from its maker.</li>
+<li><b>Open model</b>: run it on your own machine, or use a <b>provider</b> that hosts it for you.</li>
+</ul>
+<p><a class="ts" data-t="36:19"></a>The course uses the provider <b>Groq</b>: generous free tier, very fast (special hardware), sensible prices. Create an account and an <b>API key</b>.</p>
+<div class="box warn"><b>⚠️ Groq is not Grok</b>Grok is the chatbot from Elon Musk's company. Also, never share or commit your API key.</div>
+
+<h3><a class="ts" data-t="41:29"></a>API and wrapper</h3>
+<div class="box word"><b>📘 API</b>A web address your program (not your browser) sends requests to, and gets answers back from.</div>
+<div class="box word"><b>📘 Wrapper</b>A ready-made package around an API that does the fiddly work (login, building requests, errors, reading replies). Like the bread around a shawarma filling.</div>
+<div class="box keep"><b>✅ Clever trick</b>The course uses the <b>OpenAI</b> wrapper but sends requests to <b>Groq</b>, by changing <code>base_url</code>. This works because Groq accepts the OpenAI request format.</div>
+
+<h3><a class="ts" data-t="49:16"></a>Your first real call</h3>
+<div class="code"><pre><code>pipenv install openai python-dotenv</code></pre></div>
+<p>Put the key in a file called <code>.env</code> (and add <code>.env</code> to <code>.gitignore</code>):</p>
+<div class="code"><pre><code>GROQ_API_KEY=paste_your_key_here</code></pre></div>
+<div class="code"><pre><code class="py">import os
+import dotenv
+from openai import OpenAI
+
+dotenv.load_dotenv()          # reads .env into environment variables
+
+llm = OpenAI(
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url="https://api.groq.com/openai/v1",
+)
+
+def bot(message):
+    response = llm.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=[{"role": "user", "content": message}],
+    )
+    return response.choices[0].message.content</code></pre></div>
+<div class="box word"><b>📘 Environment variable</b>A setting stored outside your code. Your code asks for it by name, so secrets never sit in the source.</div>
+<p><b>Reading the call:</b> <code>chat</code> = chat-style use · <code>completions</code> = complete the text · <code>create</code> = do it now. The reply is a list called <code>choices</code> (nearly always one item); inside is a <code>message</code> with <code>role</code> and <code>content</code>.</p>
+
+<h3><a class="ts" data-t="1:04:19"></a>The settings you can change</h3>
+<div class="table"><table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td><code>model</code></td><td>Which model to use.</td></tr>
+<tr><td><code>messages</code></td><td>A list of messages, each with a <code>role</code> and <code>content</code>.</td></tr>
+<tr><td><code>temperature</code></td><td>0 to 2. Low = predictable (facts, code). High = creative (stories, ideas). About 0.7 suits a chatbot.</td></tr>
+<tr><td><code>top_p</code></td><td>Another randomness dial. Rarely changed.</td></tr>
+<tr><td><code>max_tokens</code></td><td>Hard limit on reply length. It can cut off <b>mid-sentence</b>.</td></tr>
+<tr><td><code>stream</code></td><td>Send the reply piece by piece.</td></tr>
+</table></div>
+<p><b>The three roles</b> (used all over AI, sometimes under other names):</p>
+<ul>
+<li><code>system</code>: instructions for the model ("be brief").</li>
+<li><code>user</code>: what the person says.</li>
+<li><code>assistant</code>: what the model replied.</li>
+</ul>
+
+<h3><a class="ts" data-t="1:13:17"></a>Keep chatting: the loop</h3>
+<div class="code"><pre><code class="py">def chat():
+    while True:
+        user_input = input("Type q to quit: ").strip().lower()
+        if user_input == "q":
+            print("Good luck.")
+            break
+        print(bot(user_input))</code></pre></div>
+<p><code>strip()</code> removes extra spaces; <code>lower()</code> makes <code>Q</code> and <code>q</code> the same.</p>
+<div class="box warn"><b>⚠️ My note</b><code>lower()</code> also lower-cases your actual question before the model sees it. In real code, lower-case only for the "q" check.</div>
+
+<h3><a class="ts" data-t="1:18:27"></a>LLMs have no memory</h3>
+<p>Ask "What is the capital of France?" then "What is <i>its</i> population?" The model has no idea what "its" means. Each request is brand new.</p>
+<div class="box keep"><b>✅ The big idea</b>Memory lives in <b>your application</b>, not in the model. You save every message and send the whole history each time.</div>
+<div class="code"><pre><code class="py">messages = []
+
+def bot(message):
+    messages.append({"role": "user", "content": message})
+    response = llm.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=messages,          # the whole history
+    )
+    response_text = response.choices[0].message.content
+    messages.append({"role": "assistant", "content": response_text})
+    return response_text</code></pre></div>
+
+<h3><a class="ts" data-t="1:26:15"></a>The system message, and three ways to customise a model</h3>
+<div class="code"><pre><code class="py">messages = [{
+    "role": "system",
+    "content": """You are a helpful assistant. Your name is Neonbot.
+Introduce yourself in the first message.
+Give short and helpful answers.""",
+}]</code></pre></div>
+<div class="box word"><b>📘 Foundation model</b>A general-purpose model with broad knowledge. You usually need to narrow it down for your task.</div>
+<div class="table"><table>
+<tr><th>Try in this order</th><th>Use it when</th></tr>
+<tr><td>1. <b>Prompt engineering</b> (write better instructions)</td><td>Usually enough.</td></tr>
+<tr><td>2. <b>RAG</b> (hand the model documents)</td><td>It lacks <b>knowledge</b>, e.g. your company's rules.</td></tr>
+<tr><td>3. <b>Fine-tuning</b> (extra training)</td><td>Its <b>behaviour</b> is still wrong. Needs data, computing power and skill.</td></tr>
+</table></div>
+
+<h3><a class="ts" data-t="1:32:15"></a>Tokens</h3>
+<p>Models don't read words. They read <b>tokens</b>: a whole word, part of a word, or punctuation. In English, one token is very roughly ¾ of a word.</p>
+<div class="flow"><span>"I love AI"</span><i>→</i><span>tokens: I · love · AI</span><i>→</i><span>token IDs: [101, 409, 782]<br><small>(made-up numbers)</small></span><i>→</i><span>LLM</span></div>
+<ul>
+<li>The <b>tokenizer</b> does the splitting. Different models split differently.</li>
+<li>For every next token the model gives each candidate a <b>probability</b>, then picks one. <i>Temperature</i> and <i>top_p</i> affect that pick, which is why answers can differ.</li>
+<li>Tokens decide <b>cost</b> (you pay per token, output usually costs more than input) and <b>limits</b>.</li>
+</ul>
+
+<h3><a class="ts" data-t="1:41:22"></a>Count tokens after a reply (easy)</h3>
+<p>The response already tells you:</p>
+<div class="table"><table>
+<tr><th>Field in <code>response.usage</code></th><th>Meaning</th></tr>
+<tr><td><code>prompt_tokens</code></td><td>Input (what you sent, history included)</td></tr>
+<tr><td><code>completion_tokens</code></td><td>Output (what the model wrote)</td></tr>
+<tr><td><code>total_tokens</code></td><td>Both together</td></tr>
+</table></div>
+<p>A global counter causes a Python error inside a function unless you write <code>global total_tokens</code>. That awkwardness leads to the next step.</p>
+
+<h3><a class="ts" data-t="1:47:40"></a>Tidy up with a class</h3>
+<p>Move the data (messages, token counts) and the functions into a <code>Chatbot</code> class. Give each method one job: <code>chat</code> runs the loop, <code>bot</code> talks to the model, <code>report</code> shows what happened.</p>
+<div class="box word"><b>📘 Separation of concerns</b>Each part of a program looks after one thing, so changes stay local.</div>
+<div class="box word"><b>📘 Observability</b>Being able to see what your system is doing: requests, replies, errors, token use.</div>
+
+<h3><a class="ts" data-t="1:57:30"></a>Work out the cost</h3>
+<p>Example prices are <b>made up</b>: $0.05 per million input tokens, $0.08 per million output tokens. Check your provider's real prices.</p>
+<div class="code"><pre><code class="py">def report(self):
+    for message in self.messages:
+        print(message)
+    cost = (self.input_tokens * 0.05 + self.output_tokens * 0.08) / 1_000_000
+    print(f"Tokens: {self.total_tokens}")
+    print(f"Cost: ${cost}")</code></pre></div>
+<p>A tiny result may print like <code>3e-05</code>. That is scientific notation for 0.00003.</p>
+
+<h3><a class="ts" data-t="2:03:47"></a>Count tokens before sending (needs a tokenizer)</h3>
+<p>Use it as a <b>guard</b> that rejects over-long questions.</p>
+<div class="code"><pre><code class="py">import tiktoken                       # pipenv install tiktoken
+
+encoding = tiktoken.get_encoding("cl100k_base")
+token_count = len(encoding.encode(user_input))
+
+if token_count > 10:
+    print("Your prompt exceeded the limit. Please try a shorter one.")
+    continue                          # skip, ask again (inside the chat loop)</code></pre></div>
+<p><a class="ts" data-t="2:10:19"></a><code>tiktoken</code> is for OpenAI models. For others it is usually a good enough estimate. For an exact count, use that model's own tokenizer from Hugging Face:</p>
+<div class="code"><pre><code class="py">from transformers import AutoTokenizer   # pipenv install transformers
+
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/&lt;exact-model-id&gt;")
+token_count = len(tokenizer.encode(user_input))</code></pre></div>
+<p>Copy the identifier from <b>Hugging Face</b>, not from your provider. Put <code>HF_TOKEN=...</code> in <code>.env</code>; the library reads it by itself. (Some models, including Meta's Llama, require you to request access first.)</p>
+<p><a class="ts" data-t="2:16:32"></a>A second guard stops the whole chat after a total budget:</p>
+<div class="code"><pre><code class="py">if self.total_tokens > 300:
+    print("Unfortunately you exceeded the token limit for today.")
+    break</code></pre></div>
+
+<h3><a class="ts" data-t="2:19:36"></a>Streaming</h3>
+<p>Show the answer as it is being written, so the user isn't staring at a blank screen.</p>
+<div class="code"><pre><code class="py">response = llm.chat.completions.create(
+    model="openai/gpt-oss-20b",
+    messages=self.messages,
+    stream=True,
+    stream_options={"include_usage": True},   # added in these notes
+)
+
+response_text = ""
+for chunk in response:
+    if chunk.choices:
+        delta = chunk.choices[0].delta.content    # the new piece
+        if delta:
+            print(delta, end="", flush=True)
+            response_text += delta                # keep it for history
+    if chunk.usage:                               # arrives at the end
+        self.total_tokens += chunk.usage.total_tokens
+        self.input_tokens += chunk.usage.prompt_tokens
+        self.output_tokens += chunk.usage.completion_tokens
+print()</code></pre></div>
+<ul>
+<li><code>delta</code> = just the newest piece (replaces <code>message</code>).</li>
+<li><code>end=""</code> stops a new line after each piece; <code>flush=True</code> shows it immediately.</li>
+<li><code>time.sleep(0.05)</code> was added only to make streaming visible. Don't do that in real apps.</li>
+<li>Don't print the returned text again, or the user sees it twice.</li>
+</ul>
+<div class="box warn"><b>⚠️ Added by me</b>With OpenAI-style APIs you generally ask for usage in a stream with <code>stream_options</code>. The video didn't mention it. If your provider rejects it or usage stays empty, check its docs.</div>
+
+<h3><a class="ts" data-t="2:30:08"></a>Context window</h3>
+<p>The <b>most tokens a model can handle in one request</b>: instructions + history + your question + its answer. It is a hard limit that you cannot change.</p>
+<div class="box like"><b>💡 Think of it like this</b>A desk of fixed size. Every paper must fit on it at once, including the blank sheet for the answer.</div>
+
+<h3><a class="ts" data-t="2:33:24"></a>Strategy 1: sliding window</h3>
+<p>Keep only the last few messages. <b>Never drop the system message.</b> Simple, but old facts are lost.</p>
+<div class="code"><pre><code class="py">def trim_messages(self, max_number=4):
+    if len(self.messages) &lt; max_number:
+        return
+    system = [m for m in self.messages if m["role"] == "system"]
+    others = [m for m in self.messages if m["role"] != "system"]
+    trimmed = others[-max_number:]            # the last few
+    self.messages = [*system, *trimmed]       # * unpacks the lists</code></pre></div>
+
+<h3><a class="ts" data-t="2:44:20"></a>Strategy 2: summarise (more common)</h3>
+<p>Every 5 turns, ask the LLM to shrink the 5 oldest messages into a short summary. You lose much less.</p>
+<div class="flow"><span>system message</span><i>+</i><span>summary of old messages</span><i>+</i><span>recent messages, word for word</span></div>
+<div class="code"><pre><code class="py">def summarize_messages(self):
+    if self.iteration % 5 != 0:       # only on turn 5, 10, 15...
+        return
+    system = [m for m in self.messages if m["role"] == "system"]
+    others = [m for m in self.messages if m["role"] != "system"]
+    early, recent = others[0:5], others[5:]
+
+    response = llm.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=[
+            {"role": "system",
+             "content": "Summarize these messages concisely, keeping key facts and decisions."},
+            *early,
+        ],
+    )
+    summary = {
+        "role": "system",
+        "content": f"""This is a summary of the five early messages:
+{response.choices[0].message.content}""",
+    }
+    self.messages = [*system, summary, *recent]
+    print("Summarization was successful.")</code></pre></div>
+<div class="box word"><b>📘 <code>%</code> (modulus)</b>The remainder after dividing. <code>10 % 5</code> is 0, so turn 10 triggers a summary.</div>
+<div class="box warn"><b>⚠️ My note</b>Summaries are saved as <code>system</code> messages, so they are never summarised again and slowly pile up. Fine for learning; handle it in a real app.</div>
+<div class="box keep"><b>✅ Project 1 recap</b>The model predicts tokens and remembers nothing. Your code sends history, counts tokens, controls cost, streams replies and trims or summarises old messages.</div>
+<label class="done"><input type="checkbox" data-k="p1"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 2 -->
+<section id="p2" style="--c:#8a5cb8">
+<span class="world">Project 2 of 10</span>
+<h2>Classify text</h2>
+<p class="lead">Is this review positive, negative or neutral? First with an LLM, then with a much smaller model.</p>
+<p><a class="ts" data-t="2:55:35"></a><b>Sentiment analysis</b> = working out the feeling in a piece of text.</p>
+
+<h3><a class="ts" data-t="2:58:07"></a>Way 1: ask an LLM</h3>
+<p>Same model as the chatbot, new instructions, very low temperature (we want the same answer every time).</p>
+
+<h3><a class="ts" data-t="3:03:31"></a>Few-shot prompting</h3>
+<p><b>Prompt engineering</b> means steering a model through what you type. <b>Few-shot</b> prompting means showing a few examples first. You write fake <code>user</code> / <code>assistant</code> pairs that the model copies.</p>
+<div class="code"><pre><code class="py">self.messages = [
+    {"role": "system", "content": "Classify the sentiment of the text as positive, negative or neutral."},
+    {"role": "user", "content": "I absolutely loved this restaurant."},
+    {"role": "assistant", "content": "Sentiment: positive"},
+    {"role": "user", "content": "The wait time was way too long."},
+    {"role": "assistant", "content": "Sentiment: negative"},
+    {"role": "user", "content": "It was an average experience, nothing special."},
+    {"role": "assistant", "content": "Sentiment: neutral"},
+]
+
+def sentiment_analysis(self, text):
+    response = llm.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        temperature=0.1,
+        messages=[*self.messages, {"role": "user", "content": text}],
+    )
+    return response.choices[0].message.content</code></pre></div>
+<div class="box keep"><b>✅ Few-shot tips</b>3 to 5 examples is usually enough. Cover each case, plus a tricky one. More than about 10 mostly wastes tokens. Examples also teach the <b>output format</b> (here, the "Sentiment:" label).</div>
+
+<h3><a class="ts" data-t="3:10:29"></a>Way 2: NLI, a small specialist model</h3>
+<p><b>Natural Language Inference</b> asks how two sentences relate:</p>
+<ul>
+<li><b>Premise</b>: what we are told. <b>Hypothesis</b>: the claim to check.</li>
+</ul>
+<div class="table"><table>
+<tr><th>Premise: "A man is playing guitar on stage."</th><th>Result</th></tr>
+<tr><td>"A person is performing music."</td><td><b>Entailment</b> (follows from it)</td></tr>
+<tr><td>"A man is sleeping."</td><td><b>Contradiction</b> (clashes with it)</td></tr>
+<tr><td>"A man is wearing a red T-shirt."</td><td><b>Neutral</b> (can't tell)</td></tr>
+</table></div>
+<p>Also useful for fact checking, question answering and finding duplicates.</p>
+<div class="box word"><b>📘 Zero-shot classification</b>Sorting text into categories the model was <b>never specifically trained on</b>. You simply hand it the list of labels. The old way needed about a thousand labelled examples and training for each new task.</div>
+<div class="box like"><b>💡 How NLI does it</b>For each label the model asks: "does this text support the idea that it is about <i>health</i>?" The best-supported label wins.</div>
+
+<h3><a class="ts" data-t="3:18:02"></a>The model: DistilBERT</h3>
+<p><code>typeform/distilbert-base-uncased-mnli</code>: about 67 million parameters, under 1 GB, runs on your own computer (LLMs have billions).</p>
+<ul>
+<li><b>BERT</b> (Google, 2018): <i>Bidirectional Encoder Representations from Transformers</i>. It reads context from <b>both directions</b>, so it can tell "blue sky" (colour) from "I feel blue" (sad).</li>
+<li><b>Distil</b>: <b>knowledge distillation</b>, where a small model learns to copy a big one. A student learning from a teacher.</li>
+</ul>
+<p><a class="ts" data-t="3:22:51"></a><b>Three model shapes</b></p>
+<div class="table"><table>
+<tr><th>Type</th><th>Job</th><th>Example use</th></tr>
+<tr><td><b>Encoder</b></td><td>Understands input</td><td>Classification (BERT)</td></tr>
+<tr><td><b>Decoder</b></td><td>Writes output</td><td>Chat (GPT style)</td></tr>
+<tr><td><b>Encoder + decoder</b></td><td>Understands, then writes</td><td>Translation</td></tr>
+<tr><td><b>Cross-encoder</b></td><td>Reads two texts <i>together</i> and judges their relationship</td><td>Is this document relevant to this search?</td></tr>
+</table></div>
+
+<h3><a class="ts" data-t="3:24:49"></a>The code</h3>
+<div class="code"><pre><code>pipenv install transformers torch</code></pre></div>
+<div class="code"><pre><code class="py">from transformers import pipeline
+
+classifier = pipeline(
+    "zero-shot-classification",
+    model="typeform/distilbert-base-uncased-mnli",
+)
+
+labels = ["positive", "negative", "neutral"]
+result = classifier("The movie is perfect.", candidate_labels=labels)
+print(result)      # "positive" scores about 0.98 (= 98%)</code></pre></div>
+<p><a class="ts" data-t="3:31:23"></a>Change only the labels (e.g. finance, health, sport) and the same model becomes a topic sorter.</p>
+<p>A <code>pipeline</code> is the easy one-line way; <i>Auto classes</i> give more control for more code. The first run downloads the model, so it is slow once.</p>
+<label class="done"><input type="checkbox" data-k="p2"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 3 -->
+<section id="p3" style="--c:#c2702a">
+<span class="world">Project 3 of 10</span>
+<h2>Embeddings and semantic search</h2>
+<p class="lead">Teach the computer to compare <i>meaning</i>, not just matching words.</p>
+
+<h3><a class="ts" data-t="3:32:33"></a>What is an embedding?</h3>
+<p>A list of numbers (a <b>vector</b>) that captures what a piece of data means. Similar meanings get nearby numbers.</p>
+<div class="box like"><b>💡 Think of it like this</b>A map of ideas. "Cat" and "dog" live in the same neighbourhood. "Car" and "ship" live in another.</div>
+<p>Real vectors have hundreds or thousands of numbers, not just two. The input can be a word, sentence, paragraph or document (within the model's length limit), and there are models for images and audio too.</p>
+<p><b>Uses:</b> semantic search, recommendations, spam detection, fraud detection, RAG.</p>
+
+<h3><a class="ts" data-t="3:38:19"></a>Choosing a model</h3>
+<p>Commercial options include OpenAI (about 1,500 or 3,000 dimensions) and Cohere. Free open models can run on your laptop. More dimensions cost more storage and are not automatically better.</p>
+<p><a class="ts" data-t="3:40:33"></a>The course uses <b>all-MiniLM-L6-v2</b>: <code>all</code> = general purpose · <code>MiniLM</code> = small, compact model family · <code>L6</code> = 6 layers · <code>v2</code> = version 2. It outputs <b>384</b> numbers.</p>
+<div class="code"><pre><code>pipenv install sentence-transformers</code></pre></div>
+<div class="code"><pre><code class="py">from sentence_transformers import SentenceTransformer, util
+
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+sentences = ["..."]           # four example sentences in the video
+embeddings = model.encode(sentences)
+print(embeddings.shape)       # (4, 384): 4 sentences, 384 numbers each</code></pre></div>
+
+<h3><a class="ts" data-t="3:46:53"></a>Cosine similarity</h3>
+<p>It measures the <b>angle</b> between two vectors (arrows).</p>
+<div class="table"><table>
+<tr><th>Score</th><th>Arrows point</th><th>Meaning</th></tr>
+<tr><td>1</td><td>the same way</td><td>very similar</td></tr>
+<tr><td>0</td><td>at right angles</td><td>no relationship</td></tr>
+<tr><td>-1</td><td>opposite ways</td><td>opposite direction</td></tr>
+</table></div>
+<p>Search by hand: embed the query, compare it with every sentence, keep the best.</p>
+<div class="code"><pre><code class="py">def find_closest(query, sentences):
+    embeddings = model.encode(sentences)
+    query_embedding = model.encode(query)
+
+    closest_index, closest_score = 0, -1
+    for index, vector in enumerate(embeddings):
+        similarity = util.cos_sim(vector, query_embedding).item()
+        if similarity > closest_score:
+            closest_index, closest_score = index, similarity
+    return sentences[closest_index]
+
+print(find_closest("I am feeling great today", sentences))</code></pre></div>
+<p><a class="ts" data-t="3:55:05"></a>Or use the built-in helper, which can return the best <code>top_k</code> matches:</p>
+<div class="code"><pre><code class="py">results = util.semantic_search(model.encode(query), model.encode(sentences), top_k=2)
+print(results)     # [[{"corpus_id": 3, "score": ...}, ...]]
+# corpus_id = position of the sentence in your list</code></pre></div>
+<div class="box keep"><b>✅ Semantic search in one line</b>Turn text into vectors → compare → return the closest.</div>
+<label class="done"><input type="checkbox" data-k="p3"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 4 -->
+<section id="p4" style="--c:#b8405e">
+<span class="world">Project 4 of 10</span>
+<h2>RAG: answer from your own documents</h2>
+<p class="lead">Retrieval Augmented Generation. One of the most asked-for skills in AI job adverts.</p>
+
+<h3><a class="ts" data-t="3:58:28"></a>The problem</h3>
+<ul>
+<li><b>Knowledge cutoff</b>: the model knows nothing after its training data ends.</li>
+<li><b>No private knowledge</b>: it has never seen your company's policies.</li>
+<li><b>Hallucination</b>: it may invent a confident, wrong answer, such as a refund policy your gym doesn't have.</li>
+</ul>
+<h3><a class="ts" data-t="4:05:04"></a>The three words</h3>
+<div class="table"><table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td><b>Retrieval</b></td><td>Find the relevant bits (the component doing it is the <b>retriever</b>)</td></tr>
+<tr><td><b>Augmented</b></td><td>Add those bits to the question</td></tr>
+<tr><td><b>Generation</b></td><td>The LLM writes the answer from them</td></tr>
+</table></div>
+<div class="box like"><b>💡 Think of it like this</b>An open-book exam. First find the right page, then answer using it.</div>
+
+<h3><a class="ts" data-t="4:07:49"></a>Why not just send the whole PDF?</h3>
+<ol>
+<li><b>It may not fit</b> in the context window.</li>
+<li><b>Cost and speed</b>: sending 100,000 tokens for 10 questions is about 1,000,000 tokens. Sending only the 100 tokens needed each time is about 1,000.</li>
+<li><b>Quality</b>: pool rules distract from a question about cancellations.</li>
+</ol>
+<h3><a class="ts" data-t="4:11:46"></a>The pipeline</h3>
+<p><b>Preparing (do once)</b></p>
+<div class="flow"><span>PDF</span><i>→</i><span>Documents<br><small>one per page</small></span><i>→</i><span>Chunks</span><i>→</i><span>Embeddings</span><i>→</i><span>Vector database</span></div>
+<p><b>Answering (every question)</b></p>
+<div class="flow"><span>Question</span><i>→</i><span>Embed it</span><i>→</i><span>Find closest chunks</span><i>→</i><span>Chunks + question</span><i>→</i><span>LLM answer</span></div>
+<p>Retrieve several chunks, because the answer may be spread out. Building it is not enough: you must <b>inspect and evaluate</b> it.</p>
+
+<h3><a class="ts" data-t="4:16:39"></a>Step 1: read the PDF</h3>
+<p>The knowledge base is a 25-page PDF describing symptoms of about 100 diseases.</p>
+<div class="code"><pre><code>pipenv install langchain pypdf langchain-text-splitters langchain-huggingface langchain-chroma</code></pre></div>
+<div class="box word"><b>📘 LangChain and LangGraph</b>LangChain gives ready-made building blocks for AI apps. LangGraph gives finer control over multi-step workflows. Start with the simpler one.</div>
+<p><a class="ts" data-t="4:20:12"></a>LangChain stores text in a <b>Document</b>: <code>page_content</code> (the text) plus <code>metadata</code> (facts about it, such as file and page).</p>
+<div class="code"><pre><code class="py">from pypdf import PdfReader
+from langchain_core.documents import Document
+
+def read_pdf(file_name):
+    docs = []
+    for i, page in enumerate(PdfReader(file_name).pages):
+        docs.append(Document(
+            page_content=page.extract_text() or "",
+            metadata={"source": file_name, "page": i + 1},
+        ))
+    return docs</code></pre></div>
+<div class="box keep"><b>✅ Always keep metadata</b>It lets you cite the source and work out why an answer went wrong.</div>
+<div class="box warn"><b>⚠️ Old tutorials</b>They import from <code>langchain_community</code>. Today, look for the standalone package (such as <code>langchain-chroma</code>).</div>
+
+<h3><a class="ts" data-t="4:27:55"></a>Step 2: chunking</h3>
+<p>One page covers 4–5 diseases, so one vector per page is too blurry. Split into small <b>chunks</b>.</p>
+<p>The <b>recursive splitter</b> cuts at natural places first (paragraphs), then sentences, then spaces, only going finer when a piece is still too big.</p>
+<div class="code"><pre><code class="py">from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
+    chunk_size=110,     # about 110 tokens each
+    chunk_overlap=10,   # neighbours share about 10 tokens
+)
+chunks = splitter.split_documents(docs)   # 25 pages became 183 chunks</code></pre></div>
+<div class="box word"><b>📘 Chunk overlap</b>Neighbouring chunks repeat a little text, so an idea cut at the border is not lost. Too much overlap stores duplicates.</div>
+<p>110 and 10 are starting points. Look at your chunks and results, then adjust.</p>
+
+<h3><a class="ts" data-t="4:37:59"></a>Step 3: embeddings</h3>
+<div class="code"><pre><code class="py">from langchain_huggingface import HuggingFaceEmbeddings
+
+model = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2",
+    encode_kwargs={"normalize_embeddings": True},
+)</code></pre></div>
+<div class="box word"><b>📘 Normalising (L2)</b>Stretching or shrinking every arrow to length 1. Only direction matters then, which makes comparing quicker.</div>
+
+<h3><a class="ts" data-t="4:45:55"></a>Step 4: a vector database</h3>
+<p>A database built to store vectors and find similar ones (Chroma, Pinecone, Weaviate, PGVector for PostgreSQL). Why not a Python list?</p>
+<ul>
+<li><b>Memory</b>: 10 million 384-number vectors need about 14–15 GB of RAM.</li>
+<li><b>Persistence</b>: a list vanishes when the program ends.</li>
+<li><b>Speed</b>: <b>ANN</b> (approximate nearest neighbour) finds very likely matches without checking every vector.</li>
+</ul>
+<div class="code"><pre><code class="py">from langchain_chroma import Chroma
+
+vector_store = Chroma(
+    collection_name="medical_data",      # a named group of records
+    embedding_function=model,
+    persist_directory="./chroma",        # saved on disk
+    collection_metadata={"hnsw:space": "cosine"},
+)</code></pre></div>
+<div class="box warn"><b>⚠️ Distance is not similarity</b>Chroma reports cosine <b>distance</b> = 1 − similarity, so <b>smaller is better</b>. The default metric is squared L2, and you must choose the metric when the collection is first created.</div>
+
+<h3><a class="ts" data-t="4:58:04"></a>Step 5: stop duplicates</h3>
+<p>Running the program twice stored everything twice (183 → 366). Give each chunk a <b>stable ID</b> built from its text.</p>
+<div class="code"><pre><code class="py">import hashlib
+
+def generate_id(docs):
+    return [hashlib.md5(doc.page_content.encode()).hexdigest() for doc in docs]
+
+vector_store.add_documents(chunks, ids=generate_id(chunks))</code></pre></div>
+<div class="box word"><b>📘 Hash</b>A fingerprint of some text. Same text, same fingerprint. So re-adding updates the record instead of copying it.</div>
+
+<h3><a class="ts" data-t="5:04:04"></a>Step 6: retrieve and look</h3>
+<div class="code"><pre><code class="py">retrieved = vector_store.similarity_search_with_score(user_input, k=3)
+
+for index, (doc, score) in enumerate(retrieved):
+    print(f"---- chunk {index} ----")
+    print(f"score: {score:.3f}")
+    print(doc.metadata["source"], doc.metadata["page"])
+    print(doc.page_content[:200])</code></pre></div>
+<p>Asking about "high blood pressure" finds the text about "hypertension". Different words, same meaning.</p>
+<p><a class="ts" data-t="5:11:30"></a><b>Measuring quality:</b></p>
+<ul>
+<li><b>Hit rate</b>: is a relevant chunk anywhere in the top results?</li>
+<li><b>MRR</b> (Mean Reciprocal Rank): how near the top is the first relevant one? 1st = 1, 2nd = ½, 3rd = ⅓, averaged over many questions.</li>
+</ul>
+
+<h3><a class="ts" data-t="5:13:28"></a>Step 7: generate the answer</h3>
+<p>The instructions tell the model to use <b>only</b> the sources, say when it doesn't know, and cite them.</p>
+<div class="code"><pre><code class="py">def llm(query, context):
+    system_prompt = f"""Answer only using the sources below.
+Do not rely on your own medical knowledge. Do not make things up.
+If the sources are not enough, say you don't have enough information.
+Cite your sources.
+
+{context}"""                       # wording paraphrased from the video
+
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        temperature=0.7,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": query},
+        ],
+    )
+    return response.choices[0].message.content
+
+# join the retrieved chunks into one piece of text
+parts = []
+for i, (doc, score) in enumerate(retrieved):
+    parts.append(
+        f"Source {i + 1} | page {doc.metadata.get('page', '?')} "
+        f"| retrieval score {score:.3f}\n{doc.page_content}"
+    )
+context = "\n\n---\n\n".join(parts)
+print(llm(user_input, context))</code></pre></div>
+<div class="box warn"><b>⚠️ Lessons from the live bugs</b><p>Load <code>.env</code> <b>before</b> creating the client. If it says "not enough information", print the context first (the video had forgotten <code>parts.append</code>).</p><p>My note: for strictly factual answers, a lower temperature than 0.7 is a sensible choice.</p></div>
+<p><a class="ts" data-t="5:24:55"></a><b>Next improvement:</b> put "preparing" and "answering" in separate scripts, so you don't re-read the PDF on every start.</p>
+<label class="done"><input type="checkbox" data-k="p4"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 5 -->
+<section id="p5" style="--c:#2b8a4b">
+<span class="world">Project 5 of 10</span>
+<h2>AI agents and tools</h2>
+<p class="lead">A chatbot talks. An agent can also <i>do</i> things.</p>
+
+<h3><a class="ts" data-t="5:25:34"></a>What is an agent?</h3>
+<p>An LLM that can <b>choose actions</b> from a set of <b>tools</b> (ordinary functions): get the weather, search the web, query a database.</p>
+<div class="box warn"><b>⚠️ The most common misunderstanding</b>The model <b>never runs the tool</b>. It only writes a request ("please call get_weather with Paris"). <b>Your program</b> runs it and sends back the result.</div>
+<p><a class="ts" data-t="5:31:36"></a>The model only sees the tool's <b>name, description and inputs</b>, never its code.</p>
+<div class="flow"><span>"Weather in Paris?"</span><i>→</i><span>LLM call 1:<br>asks for get_weather(Paris)</span><i>→</i><span>Your code runs it:<br>22 °C</span><i>→</i><span>LLM call 2:<br>writes the answer</span></div>
+<p>"What is the capital of France?" needs no tool, so it takes one call. Agents often make several calls, so they cost more.</p>
+
+<h3><a class="ts" data-t="5:36:17"></a>Switch to LangChain's Groq wrapper</h3>
+<div class="code"><pre><code>pipenv install langchain-groq</code></pre></div>
+<div class="code"><pre><code class="py">import dotenv
+from langchain_groq import ChatGroq
+
+dotenv.load_dotenv()          # ChatGroq reads GROQ_API_KEY by itself
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.5)
+
+response = llm.invoke("What is the capital of France?")
+print(response.content)
+print(response.usage_metadata)    # token counts
+print(response.tool_calls)        # [] when no tool is wanted</code></pre></div>
+<p><a class="ts" data-t="5:42:11"></a>Same roles, new names:</p>
+<div class="table"><table>
+<tr><th>OpenAI role</th><th>LangChain class</th></tr>
+<tr><td>system</td><td><code>SystemMessage</code></td></tr>
+<tr><td>user</td><td><code>HumanMessage</code></td></tr>
+<tr><td>assistant</td><td><code>AIMessage</code></td></tr>
+<tr><td>(tool result)</td><td><code>ToolMessage</code></td></tr>
+</table></div>
+
+<h3><a class="ts" data-t="5:48:57"></a>Build it with <code>create_agent</code></h3>
+<p>You don't need LangGraph for a few tools. <code>create_agent</code> uses it behind the scenes and runs the whole tool loop for you.</p>
+<div class="code"><pre><code class="py">from langchain.agents import create_agent
+from langchain_core.messages import SystemMessage, HumanMessage
+
+def get_weather(city: str) -> dict:
+    """Get the current weather for a city.
+
+    Args:
+        city: The name of the city.
+    """
+    print("tool called")
+    return {"city": city, "weather": "sunny, 22 degrees Celsius"}   # fake data
+
+class Agent:
+    def __init__(self):
+        self.llm = llm
+        self.messages = [SystemMessage("Use the provided tools whenever needed.")]
+        self.agent = create_agent(model=self.llm, tools=[get_weather])
+
+    def chat_loop(self):
+        while True:
+            user_input = input("Type q to quit: ").strip()
+            if user_input.lower() == "q":
+                break
+            self.messages.append(HumanMessage(user_input))
+            response = self.agent.invoke({"messages": self.messages})
+            self.messages.append(response["messages"][-1])   # last one only
+            print(response["messages"][-1].content)
+
+Agent().chat_loop()</code></pre></div>
+<div class="box keep"><b>✅ The description matters</b>The text in triple quotes (the <b>docstring</b>) is how the model decides when to use a tool. A vague one means wrong or missed calls. Also use a capable enough model: very small ones may invent tools or arguments.</div>
+
+<h3><a class="ts" data-t="5:59:47"></a>Three ways to do tool calling</h3>
+<div class="table"><table>
+<tr><th>Way</th><th>What you handle</th><th>Use when</th></tr>
+<tr><td><code>@tool</code> + <code>llm.bind_tools([...])</code></td><td>Everything: check for requests, run tools, send results back, handle errors</td><td>You want low-level control</td></tr>
+<tr><td><code>create_agent</code></td><td>Very little</td><td>Most cases (recommended)</td></tr>
+<tr><td>LangGraph</td><td>You design the flow</td><td>Branching, saved state, human approval</td></tr>
+</table></div>
+<p>You may see <code>create_tool_calling_agent</code> or <code>AgentExecutor</code> in tutorials. Those are older.</p>
+
+<h3><a class="ts" data-t="6:04:48"></a>Give it web search (Tavily)</h3>
+<p>Search gets fresh facts and reduces guessing. Add <code>TAVILY_API_KEY</code> (exact name) to <code>.env</code>.</p>
+<div class="code"><pre><code>pipenv install langchain-tavily</code></pre></div>
+<div class="code"><pre><code class="py">from langchain_tavily import TavilySearch
+
+search_tool = TavilySearch(max_results=1)   # how many web results
+agent = create_agent(model=llm, tools=[get_weather, search_tool])</code></pre></div>
+<div class="box warn"><b>⚠️ Search is not a guarantee</b>In the video, searching a person's name still gave wrong information. Check important answers.</div>
+<p>RAG and web search share one idea (give the model extra information); only the source differs.</p>
+
+<h3><a class="ts" data-t="6:11:09"></a>MCP: Model Context Protocol</h3>
+<p>An open standard (Anthropic, 2024) for connecting AI apps to tools and data, so you don't rebuild each integration.</p>
+<div class="box like"><b>💡 Think of it like this</b>USB for AI. Any device with the plug works with any computer with the port.</div>
+<ul>
+<li><b>MCP server</b>: offers tools and describes them (e.g. a Gmail server: search, read, draft).</li>
+<li><b>MCP client</b>: the part of your app that connects to the server, finds its tools and calls them.</li>
+</ul>
+<div class="flow"><span>You: "Email Alex about a meeting"</span><i>→</i><span>LLM picks "create draft"</span><i>→</i><span>App's MCP client</span><i>→</i><span>Gmail MCP server</span><i>→</i><span>Result</span><i>→</i><span>LLM replies</span></div>
+<p>The model itself never speaks MCP. It only picks tools.</p>
+<label class="done"><input type="checkbox" data-k="p5"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 6 -->
+<section id="p6" style="--c:#4a5fc1">
+<span class="world">Project 6 of 10</span>
+<h2>Prompt templates and structured output</h2>
+<p class="lead">Reusable prompts going in, clean data coming out.</p>
+
+<h3><a class="ts" data-t="6:18:32"></a><code>PromptTemplate</code></h3>
+<p>Like a mail-merge: write the text once, leave <code>{gaps}</code>, fill them later. It keeps prompts tidy and reusable (DSPy is a heavier tool for the same area).</p>
+<div class="code"><pre><code class="py">from langchain_core.prompts import PromptTemplate
+
+template = """Dear {username},
+Apologizing for the bad experience, we will set an appointment
+to further discuss your problem.
+Sincerely, {brand_name}"""
+
+prompt = PromptTemplate(input_variables=["username", "brand_name"], template=template)
+print(prompt.format(username="Alex", brand_name="NeonLearn"))</code></pre></div>
+
+<h3><a class="ts" data-t="6:26:09"></a><code>ChatPromptTemplate</code> and chains (LCEL)</h3>
+<p>This one templates a <b>list of messages with roles</b>.</p>
+<div class="code"><pre><code class="py">from langchain_core.prompts import ChatPromptTemplate
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a translator from {origin} to {to}."),
+    ("human", "{input}"),
+])
+
+chain = prompt | llm        # the pipe: output of the left feeds the right
+response = chain.invoke({"origin": "English", "to": "German", "input": "I love you"})
+print(response.content)</code></pre></div>
+<div class="box word"><b>📘 LCEL and "runnable"</b>LangChain Expression Language is the <code>|</code> syntax. A <b>runnable</b> is any part that has <code>.invoke()</code> and can be plugged into a chain, like pieces on an assembly line.</div>
+
+<h3><a class="ts" data-t="6:34:49"></a><code>MessagesPlaceholder</code>: slot history in</h3>
+<p>It reserves a spot for a list of earlier messages or few-shot examples. Here it teaches a <code>&lt;&lt;&lt;translation&gt;&gt;&gt;</code> format.</p>
+<div class="code"><pre><code class="py">from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.messages import HumanMessage, AIMessage
+
+history = [
+    HumanMessage("I am tired"), AIMessage("&lt;&lt;&lt;Ich bin müde&gt;&gt;&gt;"),
+    HumanMessage("I hate you"), AIMessage("&lt;&lt;&lt;Ich hasse dich&gt;&gt;&gt;"),
+]
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a translator from {origin} to {to}."),
+    MessagesPlaceholder(variable_name="conversation_history"),
+    ("human", "{input}"),
+])
+
+chain = prompt | llm
+chain.invoke({"origin": "English", "to": "German",
+              "input": "I love you", "conversation_history": history})</code></pre></div>
+
+<h3><a class="ts" data-t="6:39:28"></a>Structured output</h3>
+<p>Ask for exact fields (name, price, seller) instead of a paragraph, so your code can use them directly.</p>
+<div class="box keep"><b>✅ Study tip from the video</b>Remember that a capability exists and how to find its docs. Concepts last; method names change.</div>
+
+<h3><a class="ts" data-t="6:42:05"></a>Pydantic: check your data</h3>
+<div class="box word"><b>📘 Type hint and Pydantic</b>A type hint like <code>name: str</code> is only a label; Python doesn't enforce it. <b>Pydantic</b> actually checks the data while the program runs.</div>
+<div class="code"><pre><code class="py">from pydantic import BaseModel, Field     # pipenv install pydantic
+
+class User(BaseModel):
+    id: int
+    name: str = Field(min_length=2, max_length=50,
+                      description="The user's full name", examples=["Alice"])
+    age: int = Field(ge=0, le=120)     # ge: at least, le: at most
+
+print(User(id="1", name="Alice", age="25"))   # text "25" becomes number 25
+# User(id="abc", ...) raises a ValidationError</code></pre></div>
+
+<h3><a class="ts" data-t="6:50:57"></a>Extract facts from a Wikipedia paragraph</h3>
+<div class="code"><pre><code class="py">class User(BaseModel):
+    name: str = Field(description="The name of the user")
+    age: int = Field(description="The age of the user")
+    companies: list[str] = Field(description="The companies associated with the user")
+    net_worth: str = Field(description="The net worth of the user")
+
+structured_llm = llm.with_structured_output(User, method="json_schema")
+response = structured_llm.invoke(paragraph)     # llm at temperature 0.1
+print(response)</code></pre></div>
+<div class="box warn"><b>⚠️ My note</b>The paragraph gave a birth date, not an age, so the model worked it out. A model may not know today's date, so calculate things like age in your own code. Pydantic checks the <b>shape</b> of data, not whether it is <b>true</b>.</div>
+<label class="done"><input type="checkbox" data-k="p6"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 7 -->
+<section id="p7" style="--c:#0f7f8c">
+<span class="world">Project 7 of 10</span>
+<h2>Memory with checkpointers</h2>
+<p class="lead">Save chats so users can return to them, like in ChatGPT.</p>
+
+<h3><a class="ts" data-t="6:56:10"></a>Why?</h3>
+<p>Managing a Python list yourself means handling errors and edge cases, and the list disappears when the program stops. A <b>checkpointer</b> (from LangGraph) saves and restores the agent's <b>state</b> for you.</p>
+<div class="box like"><b>💡 Think of it like this</b>The save-game button. Each save slot is a <b>thread ID</b>.</div>
+
+<h3><a class="ts" data-t="7:00:20"></a>In memory (for development)</h3>
+<div class="code"><pre><code class="py">from langgraph.checkpoint.memory import InMemorySaver
+
+agent = create_agent(
+    model=llm,
+    tools=[],
+    system_prompt="Give short answers.",
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": "session1"}}   # which conversation
+
+response = agent.invoke(
+    {"messages": [HumanMessage(user_input)]},   # ONLY the new message
+    config,
+)</code></pre></div>
+
+<h3><a class="ts" data-t="7:06:29"></a>Switch between chats</h3>
+<p>Each thread ID keeps its own history. Typing <code>ch</code> swaps sessions.</p>
+<div class="code"><pre><code class="py">if user_input == "ch":
+    active_session = "session2" if active_session == "session1" else "session1"
+    print("done")
+    continue
+config = {"configurable": {"thread_id": active_session}}</code></pre></div>
+
+<h3><a class="ts" data-t="7:10:01"></a>Save to PostgreSQL</h3>
+<div class="code"><pre><code>pipenv install langgraph-checkpoint-postgres
+
+# in .env (the video uses a database called chat_history2)
+DB_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/chat_history2?sslmode=disable</code></pre></div>
+<div class="code"><pre><code class="py">import os
+from langgraph.checkpoint.postgres import PostgresSaver
+
+db_url = os.environ["DB_URL"]
+
+with PostgresSaver.from_conn_string(db_url) as checkpointer:
+    checkpointer.setup()           # creates the tables (needed the first time)
+    agent = Agent(checkpointer)    # pass it on to create_agent
+    agent.chat_loop()</code></pre></div>
+<p>Restart the program, ask "who is its president?", and it still knows you meant France. Create the database first. <code>sslmode=disable</code> is for your own machine only.</p>
+
+<h3><a class="ts" data-t="7:18:14"></a>Read the history yourself</h3>
+<div class="code"><pre><code class="py">state = self.agent.get_state(config)
+print(state.values["messages"])</code></pre></div>
+<p><a class="ts" data-t="7:20:47"></a>Real apps use long random IDs, not "session1":</p>
+<div class="code"><pre><code class="py">import uuid
+thread_id = str(uuid.uuid4())</code></pre></div>
+<div class="box word"><b>📘 UUID</b>Universally Unique Identifier: a random code so long that two are practically never the same.</div>
+<label class="done"><input type="checkbox" data-k="p7"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 8 -->
+<section id="p8" style="--c:#a3671b">
+<span class="world">Project 8 of 10</span>
+<h2>Middleware</h2>
+<p class="lead">Add your own steps into an agent without rebuilding it.</p>
+
+<h3><a class="ts" data-t="7:22:41"></a>What is it?</h3>
+<p><b>Middleware</b> is code that runs at set points (<b>hooks</b>) in the agent's life: before the agent starts, before or after a model call, or around it (e.g. retry up to 5 times).</p>
+<div class="box like"><b>💡 Think of it like this</b>Airport checkpoints. The journey is the same, but you can inspect or stop things along the way.</div>
+<div class="code"><pre><code class="py">from langchain.agents.middleware import before_model
+
+@before_model                 # turns a function into middleware
+def log_before_model(state, runtime):
+    print("About to call the model")
+
+agent = create_agent(model=llm, tools=[], middleware=[log_before_model])</code></pre></div>
+<div class="box word"><b>📘 Decorator</b>The <code>@something</code> line above a function. It gives the function an extra ability, as <code>@tool</code> did earlier.</div>
+
+<h3><a class="ts" data-t="7:26:29"></a>Ready-made middleware</h3>
+<div class="table"><table>
+<tr><th>Middleware</th><th>What it does</th></tr>
+<tr><td><b>Summarization</b></td><td>Shrinks old history (what you hand-built in Project 1)</td></tr>
+<tr><td><b>Human in the loop</b></td><td>Asks a person to approve before real-world actions, like sending an email</td></tr>
+<tr><td><b>PII</b></td><td>Finds and masks <i>Personally Identifiable Information</i> before it reaches the model</td></tr>
+<tr><td><b>Model fallback</b></td><td>If the main model fails, try another</td></tr>
+</table></div>
+
+<h3><a class="ts" data-t="7:30:10"></a>Summarisation in action</h3>
+<div class="code"><pre><code class="py">from langchain.agents.middleware import SummarizationMiddleware
+
+agent = create_agent(
+    model=llm,
+    tools=[],
+    checkpointer=checkpointer,
+    middleware=[
+        SummarizationMiddleware(
+            model=llm,                  # the model that writes the summary
+            trigger=("tokens", 100),    # tiny, only for testing
+            keep=("messages", 4),       # leave the latest 4 untouched
+        ),
+    ],
+)</code></pre></div>
+<div class="box warn"><b>⚠️ Old settings</b><code>max_tokens_before_summary</code> and <code>messages_to_keep</code> are deprecated (being retired). Use <code>trigger</code> and <code>keep</code>. In real apps the trigger is far larger, for example 4,000 tokens.</div>
+<label class="done"><input type="checkbox" data-k="p8"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 9 -->
+<section id="p9" style="--c:#7a3f9d">
+<span class="world">Project 9 of 10</span>
+<h2>LangGraph: a writer that improves itself</h2>
+<p class="lead">Draw your workflow as boxes and arrows, loops included.</p>
+
+<h3><a class="ts" data-t="7:34:56"></a>Three building blocks</h3>
+<div class="table"><table>
+<tr><th>Block</th><th>Meaning</th></tr>
+<tr><td><b>State</b></td><td>A shared notebook that every step reads and updates</td></tr>
+<tr><td><b>Node</b></td><td>A step: an ordinary Python function</td></tr>
+<tr><td><b>Edge</b></td><td>An arrow saying which step comes next</td></tr>
+</table></div>
+<p>A node returns <b>only the fields it changes</b>.</p>
+
+<h3><a class="ts" data-t="7:37:46"></a>First graph (fake steps)</h3>
+<div class="code"><pre><code class="py">from typing import TypedDict
+from langgraph.graph import StateGraph, START
+
+class Essay(TypedDict):
+    topic: str
+    content: str | None
+    score: float | None
+
+def write_essay(essay: Essay):
+    return {"content": f"The essay is about {essay['topic']}"}
+
+def score_essay(essay: Essay):
+    return {"score": 10}
+
+builder = StateGraph(Essay)
+builder.add_node(write_essay)      # pass the function, no ()
+builder.add_node(score_essay)
+builder.add_edge(START, "write_essay")
+builder.add_edge("write_essay", "score_essay")
+
+graph = builder.compile()
+print(graph.invoke({"topic": "programming", "content": None, "score": None}))</code></pre></div>
+<div class="box word"><b>📘 TypedDict</b>A normal dictionary with a written list of which keys it has and what type each is.</div>
+
+<h3><a class="ts" data-t="7:47:43"></a>Conditional edges: if / else for graphs</h3>
+<p>Start with a number. Double it, add 1, and repeat until it is above 10.</p>
+<div class="code"><pre><code class="py">from langgraph.graph import StateGraph, END
+
+def multiply(state): return state * 2
+def add(state): return state + 1
+
+def should_continue(state):
+    return END if state > 10 else "multiply"
+
+workflow = StateGraph(int)
+workflow.add_node(multiply)
+workflow.add_node(add)
+workflow.add_edge("multiply", "add")
+workflow.add_conditional_edges("add", should_continue)
+workflow.set_entry_point("multiply")
+
+app = workflow.compile()
+print(app.invoke(1))    # 1 → 2,3 → 6,7 → 14,15  so it prints 15</code></pre></div>
+
+<h3><a class="ts" data-t="7:55:52"></a>The real project: write, review, revise</h3>
+<div class="flow"><span>START</span><i>→</i><span>write_draft</span><i>→</i><span>review_draft<br><small>score + feedback</small></span><i>→</i><span>good enough,<br>or 3 tries?</span><i>→</i><span>END</span></div>
+<p>If the answer is no, it loops back to <b>write_draft</b> with the feedback.</p>
+<div class="code"><pre><code class="py">class ContentState(TypedDict):
+    topic: str
+    draft: str
+    score: int
+    feedback: str
+    revision_count: int
+
+def write_draft(state: ContentState):
+    prompt = f"Write a short paragraph about {state['topic']}"
+    if state["feedback"]:
+        prompt += f"\n\nPrevious feedback to address: {state['feedback']}"
+    response = llm.invoke(prompt)
+    return {"draft": response.content,
+            "revision_count": state["revision_count"] + 1}
+
+def review_draft(state: ContentState):
+    prompt = f"""Be very strict. Rate this paragraph from 1 to 10
+and give one sentence of feedback.
+
+Paragraph: {state['draft']}
+
+Respond in exactly this format:
+Score: &lt;number&gt;
+Feedback: &lt;one sentence&gt;"""
+    lines = llm.invoke(prompt).content.split("\n")
+    score_line = [l for l in lines if l.startswith("Score:")][0]
+    feedback_line = [l for l in lines if l.startswith("Feedback:")][0]
+    return {"score": int(score_line.replace("Score:", "").strip()),
+            "feedback": feedback_line.replace("Feedback:", "").strip()}
+
+def should_revise(state: ContentState):
+    if state["score"] >= 8:
+        return END
+    if state["revision_count"] >= 3:    # safety stop
+        return END
+    return "write_draft"
+
+builder = StateGraph(ContentState)
+builder.add_node("write_draft", write_draft)
+builder.add_node("review_draft", review_draft)
+builder.add_edge(START, "write_draft")
+builder.add_edge("write_draft", "review_draft")
+builder.add_conditional_edges("review_draft", should_revise)
+graph = builder.compile()
+
+result = graph.invoke({"topic": "why sleep matters for learning",
+                       "draft": "", "score": 0,
+                       "feedback": "", "revision_count": 0})
+print(result["draft"], result["revision_count"], result["score"])</code></pre></div>
+<div class="box keep"><b>✅ Always add a stop rule</b>Without a maximum number of tries, a loop can run (and charge you) forever.</div>
+<div class="box warn"><b>⚠️ Fragile parsing</b><p>Reading the score out of plain text breaks if the model changes the format. Structured output (Project 6) is sturdier.</p><p>A second model as reviewer can be better, since a model may favour its own writing. The video also tried targets of 9 and 11 to show the loop stopping.</p></div>
+<label class="done"><input type="checkbox" data-k="p9"> I've finished this project</label>
+</section>
+
+<!-- PROJECT 10 -->
+<section id="p10" style="--c:#c0452c">
+<span class="world">Project 10 of 10</span>
+<h2>Multi-agent systems</h2>
+<p class="lead">Several specialists instead of one do-everything assistant.</p>
+
+<h3><a class="ts" data-t="8:15:49"></a>Why more than one?</h3>
+<p>One agent with 30–50 unrelated tools and a huge prompt gets confused: wrong tool, no tool, or skipped steps. Split the work. For two tools, one agent is enough.</p>
+<div class="table"><table>
+<tr><th>Pattern</th><th>How it works</th></tr>
+<tr><td><b>Supervisor</b></td><td>A manager agent gets every request and delegates</td></tr>
+<tr><td><b>Handoffs</b></td><td>Agents pass the conversation to each other, with no central boss</td></tr>
+</table></div>
+
+<h3><a class="ts" data-t="8:21:26"></a>Build a supervisor</h3>
+<div class="flow"><span>You</span><i>→</i><span>Supervisor</span><i>→</i><span>Fruit expert<br>or Veg expert</span><i>→</i><span>their tool</span><i>→</i><span>Answer</span></div>
+<div class="box keep"><b>✅ The key trick</b>Wrap each specialist agent in a function, then give those functions to the supervisor <b>as tools</b>.</div>
+<div class="code"><pre><code class="py"># fruit_info(fruit) and veg_info(veg) are two small lookup functions
+# (tomato and apple; carrot and potato)
+
+fruit_agent = create_agent(model=llm, tools=[fruit_info],
+    system_prompt="You are a fruit expert. Respond in one sentence.")
+veg_agent = create_agent(model=llm, tools=[veg_info],
+    system_prompt="You are a veggie expert. Respond in one sentence.")
+
+def ask_fruit_expert(question: str) -> str:
+    """Ask the fruit expert. Use for all fruit questions."""
+    response = fruit_agent.invoke(
+        {"messages": [{"role": "user", "content": question}]})
+    return response["messages"][-1].content
+
+def ask_veg_expert(question: str) -> str:
+    """Ask the veggie expert. Use for all veggie questions."""
+    response = veg_agent.invoke(
+        {"messages": [{"role": "user", "content": question}]})
+    return response["messages"][-1].content
+
+main_agent = create_agent(model=llm,
+    tools=[ask_fruit_expert, ask_veg_expert],
+    system_prompt="You have two experts: ask_fruit_expert and ask_veg_expert. "
+                  "Always delegate questions to the appropriate expert.")
+
+response = main_agent.invoke(
+    {"messages": [{"role": "user", "content": "Is a tomato a fruit?"}]})
+print(response["messages"][-1].content)</code></pre></div>
+<label class="done"><input type="checkbox" data-k="p10"> I've finished this project</label>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<h3>Which tool for which problem?</h3>
+<div class="table"><table>
+<tr><th>Problem</th><th>Reach for</th></tr>
+<tr><td>Wrong tone or format</td><td>System prompt, few-shot examples</td></tr>
+<tr><td>Model doesn't know my documents</td><td>RAG</td></tr>
+<tr><td>Needs live information or actions</td><td>Agent with tools</td></tr>
+<tr><td>Need exact fields back</td><td>Structured output + Pydantic</td></tr>
+<tr><td>Chats must survive a restart</td><td>Checkpointer with a database</td></tr>
+<tr><td>History too long or costly</td><td>Summarise (middleware)</td></tr>
+<tr><td>Simple sorting of text, cheaply</td><td>Zero-shot NLI model</td></tr>
+<tr><td>Search by meaning</td><td>Embeddings</td></tr>
+<tr><td>Loops and branches</td><td>LangGraph</td></tr>
+<tr><td>Too many tools for one agent</td><td>Multi-agent supervisor</td></tr>
+<tr><td>Reuse tools across apps</td><td>MCP</td></tr>
+</table></div>
+<h3>Keys in <code>.env</code></h3>
+<div class="code"><pre><code>GROQ_API_KEY=...
+HF_TOKEN=...
+TAVILY_API_KEY=...
+DB_URL=...</code></pre></div>
+<h3>Ten ideas to keep</h3>
+<ol>
+<li>An LLM predicts one token at a time.</li>
+<li>It has no memory; your app provides it.</li>
+<li>Tokens decide cost and limits.</li>
+<li>Try prompting first, then RAG, then fine-tuning.</li>
+<li>Embeddings turn meaning into numbers.</li>
+<li>RAG quality depends heavily on chunking and retrieval.</li>
+<li>The model asks for tools; your code runs them.</li>
+<li>Good descriptions make good tool choices.</li>
+<li>Loops need a stop condition.</li>
+<li>Use the simplest solution that works.</li>
+</ol>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<h2>Test yourself</h2>
+<p>Answer in your head, then open to check.</p>
+<details class="q"><summary>Why does the model forget what "its" refers to?</summary><p>Each request is independent. You must send the history.</p></details>
+<details class="q"><summary>Low or high temperature for code?</summary><p>Low, for predictable answers.</p></details>
+<details class="q"><summary>What fills the context window?</summary><p>System message, history, new question and the model's answer.</p></details>
+<details class="q"><summary>Sliding window or summarising: which loses less?</summary><p>Summarising.</p></details>
+<details class="q"><summary>What are premise and hypothesis?</summary><p>The information you're given, and the claim you test against it.</p></details>
+<details class="q"><summary>What does cosine similarity of 1 mean?</summary><p>The vectors point the same way: very similar.</p></details>
+<details class="q"><summary>Name the three parts of RAG.</summary><p>Retrieve, augment, generate.</p></details>
+<details class="q"><summary>Why overlap chunks?</summary><p>So ideas cut at a boundary are not lost.</p></details>
+<details class="q"><summary>Why did the database count double?</summary><p>No stable IDs, so each run created new records.</p></details>
+<details class="q"><summary>With Chroma's cosine distance, is 0.2 or 0.8 the better match?</summary><p>0.2. Smaller distance is closer.</p></details>
+<details class="q"><summary>Who runs a tool: the model or your code?</summary><p>Your code.</p></details>
+<details class="q"><summary>What is a thread ID?</summary><p>The label for one saved conversation.</p></details>
+<details class="q"><summary>What are state, node and edge?</summary><p>Shared data, a step, and the arrow to the next step.</p></details>
+<details class="q"><summary>How does a supervisor use other agents?</summary><p>Each is wrapped in a function and offered to it as a tool.</p></details>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+<h2>Glossary</h2>
+<input type="search" id="find" placeholder="Search a word, e.g. token" aria-label="Search glossary">
+<dl id="terms">
+<div><dt>Agent</dt><dd>An LLM that can choose and request actions (tools).</dd></div>
+<div><dt>ANN (approximate nearest neighbour)</dt><dd>Fast "close enough" search through many vectors.</dd></div>
+<div><dt>API / API key</dt><dd>A door your program uses to reach a service / your secret pass for it.</dd></div>
+<div><dt>Attention</dt><dd>How a transformer decides which words matter to each other.</dd></div>
+<div><dt>BERT</dt><dd>A Google model that reads text in both directions to understand it.</dd></div>
+<div><dt>Chunking</dt><dd>Cutting documents into small pieces.</dd></div>
+<div><dt>Checkpointer</dt><dd>Saves and restores an agent's state.</dd></div>
+<div><dt>Context window</dt><dd>The most tokens a model handles in one request.</dd></div>
+<div><dt>Cosine similarity / distance</dt><dd>How alike two vectors' directions are / 1 minus that.</dd></div>
+<div><dt>Cross-encoder</dt><dd>A model that reads two texts together to judge them.</dd></div>
+<div><dt>Decoder / Encoder</dt><dd>The part that writes / the part that understands.</dd></div>
+<div><dt>Decorator</dt><dd>An <code>@</code> line that gives a function extra abilities.</dd></div>
+<div><dt>Deterministic</dt><dd>Same input, same output.</dd></div>
+<div><dt>Docstring</dt><dd>The description text inside a function.</dd></div>
+<div><dt>Embedding</dt><dd>A list of numbers that captures meaning.</dd></div>
+<div><dt>Environment variable</dt><dd>A setting kept outside the code.</dd></div>
+<div><dt>Few-shot / zero-shot</dt><dd>With a few examples / with none.</dd></div>
+<div><dt>Fine-tuning</dt><dd>Extra training to change a model's behaviour.</dd></div>
+<div><dt>Foundation model</dt><dd>A broad general-purpose model.</dd></div>
+<div><dt>Hallucination</dt><dd>A confident answer that is made up.</dd></div>
+<div><dt>Hugging Face</dt><dd>The main sharing site for AI models and datasets.</dd></div>
+<div><dt>Inference</dt><dd>Using a trained model to get a result.</dd></div>
+<div><dt>Ingestion</dt><dd>Loading documents into your database.</dd></div>
+<div><dt>Knowledge cutoff</dt><dd>The date after which a model knows nothing.</dd></div>
+<div><dt>Knowledge distillation</dt><dd>Training a small model to imitate a big one.</dd></div>
+<div><dt>LCEL</dt><dd>LangChain's <code>|</code> way of chaining steps.</dd></div>
+<div><dt>LLM</dt><dd>Large Language Model: predicts text, one token at a time.</dd></div>
+<div><dt>MCP</dt><dd>A standard way to plug tools into AI apps.</dd></div>
+<div><dt>Metadata</dt><dd>Information about information, like source and page.</dd></div>
+<div><dt>Middleware</dt><dd>Your own steps inserted into an agent's run.</dd></div>
+<div><dt>NLI</dt><dd>Judging whether one sentence supports, contradicts or is unrelated to another.</dd></div>
+<div><dt>Observability</dt><dd>Seeing what your system is doing inside.</dd></div>
+<div><dt>Open-weight model</dt><dd>A model whose weights you can download and run.</dd></div>
+<div><dt>Orchestrator / supervisor</dt><dd>The agent that hands out work.</dd></div>
+<div><dt>Parameters (weights)</dt><dd>The learned numbers inside a model.</dd></div>
+<div><dt>Persistence</dt><dd>Data that survives after the program stops.</dd></div>
+<div><dt>PII</dt><dd>Details that can identify a person.</dd></div>
+<div><dt>Provider</dt><dd>A company that runs models for you.</dd></div>
+<div><dt>Refactoring</dt><dd>Reorganising code without changing what it does.</dd></div>
+<div><dt>Retriever</dt><dd>The part that finds relevant information.</dd></div>
+<div><dt>Schema</dt><dd>The agreed shape of data: field names and types.</dd></div>
+<div><dt>Semantic</dt><dd>To do with meaning.</dd></div>
+<div><dt>Streaming</dt><dd>Sending a reply piece by piece.</dd></div>
+<div><dt>Temperature</dt><dd>The creativity and randomness dial.</dd></div>
+<div><dt>Token / tokenizer</dt><dd>A small piece of text / the tool that splits text into them.</dd></div>
+<div><dt>Tool calling</dt><dd>A model asking your app to run a function.</dd></div>
+<div><dt>Transformer</dt><dd>The design behind modern language models.</dd></div>
+<div><dt>Vector / dimension</dt><dd>A list of numbers / how many numbers it has.</dd></div>
+<div><dt>Vector database</dt><dd>A database that searches by similarity.</dd></div>
+<div><dt>Virtual environment</dt><dd>A private set of packages for one project.</dd></div>
+<div><dt>Wrapper</dt><dd>Friendly code around a harder interface.</dd></div>
+</dl>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var $ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var store = {
+    get: function(k){ try { return localStorage.getItem("aien:" + k); } catch(e) { return null; } },
+    set: function(k,v){ try { localStorage.setItem("aien:" + k, v); } catch(e) {} }
+  };
+  function copy(text, el, label){
+    var old = el.textContent;
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(function(){
+      el.textContent = label;
+      setTimeout(function(){ el.textContent = old; }, 1200);
+    }, function(){});
+  }
+
+  /* timestamps */
+  var id = "";
+  function secs(t){ return t.split(":").reduce(function(a,b){ return a*60 + +b; }, 0); }
+  function videoId(url){
+    var m = url.match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/);
+    return m ? m[1] : "";
+  }
+  var stamps = $("a.ts");
+  stamps.forEach(function(a){
+    a.textContent = "▶ " + a.dataset.t;
+    a.tabIndex = 0;
+    a.onclick = function(){ if (!id) copy(a.dataset.t, a, "copied"); };
+  });
+  function link(){
+    stamps.forEach(function(a){
+      if (id) { a.href = "https://www.youtube.com/watch?v=" + id + "&t=" + secs(a.dataset.t) + "s"; a.target = "coursevideo"; }
+      else { a.removeAttribute("href"); }
+    });
+  }
+  var vid = document.getElementById("vid"), msg = document.getElementById("vidmsg");
+  vid.value = store.get("video") || "";
+  function setVideo(){
+    id = videoId(vid.value);
+    msg.textContent = !vid.value ? "" : id ? "✓ Timestamps are now clickable." : "That doesn't look like a YouTube video link.";
+    store.set("video", vid.value);
+    link();
+  }
+  vid.oninput = setVideo;
+  setVideo();
+
+  /* code: light highlighting and copy buttons */
+  $("code.py").forEach(function(c){
+    var esc = c.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    c.innerHTML = esc.replace(/("""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(#.*)|\b(def|class|return|if|else|for|in|while|import|from|with|as|continue|break|True|False|None|and|or|not)\b/g,
+      function(m,s,com,kw){ return s ? '<span class="s">'+s+'</span>' : com ? '<span class="c">'+com+'</span>' : '<span class="k">'+kw+'</span>'; });
+  });
+  $(".code").forEach(function(box){
+    var b = document.createElement("button");
+    b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+    b.onclick = function(){ copy(box.querySelector("code").textContent, b, "Copied"); };
+    box.appendChild(b);
+  });
+
+  /* progress ticks */
+  $(".done input").forEach(function(box){
+    var nav = document.querySelector('nav a[href="#' + box.dataset.k + '"]');
+    function show(){ if (nav) nav.textContent = nav.textContent.replace(/ ✓$/,"") + (box.checked ? " ✓" : ""); }
+    box.checked = store.get(box.dataset.k) === "1";
+    box.onchange = function(){ store.set(box.dataset.k, box.checked ? "1" : "0"); show(); };
+    show();
+  });
+
+  /* reading bar and current chapter */
+  var chapters = $("main > [id]");
+  function onScroll(){
+    var h = document.documentElement;
+    document.getElementById("bar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+    var current = chapters[0].id;
+    chapters.forEach(function(s){ if (s.getBoundingClientRect().top < 140) current = s.id; });
+    $("nav a").forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + current); });
+  }
+  addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  if (innerWidth <= 920) document.getElementById("toc").open = false;
+
+  /* glossary search */
+  document.getElementById("find").oninput = function(){
+    var q = this.value.toLowerCase();
+    $("#terms > div").forEach(function(d){ d.hidden = d.textContent.toLowerCase().indexOf(q) < 0; });
+  };
+})();
+</script>
+</body>
+</html>
