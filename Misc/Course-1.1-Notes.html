@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 1.1 Learn AI Tools &amp; Build AI Agents for Software Testing</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f7f5f0;--card:#fff;--ink:#1c1b22;--mut:#66636f;--line:#e6e2d9;--soft:#f1eee7;
+  --code:#17161f;--codeink:#e9e7f5;--shadow:0 1px 2px rgba(30,25,50,.05),0 8px 28px rgba(30,25,50,.06);
+  --a:#5b47d6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#111016;--card:#1a1922;--ink:#eceaf4;--mut:#a29eb1;--line:#2d2b39;--soft:#22202c;
+  --code:#0b0a10;--codeink:#e3e0f2;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#5b47d6,#e0567a,#e8a33d);z-index:40}
+.bar{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:700 17px var(--serif);margin-right:auto;white-space:nowrap}
+.bar input{width:min(320px,42vw);padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px var(--sans)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font:600 13px var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--a)}
+#menu{display:none}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1280px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:24px 0 40px}
+nav a{display:flex;gap:10px;text-decoration:none;font-size:13.5px;line-height:1.35;padding:7px 10px;border-radius:9px;color:var(--mut)}
+nav a b{font:700 11px var(--mono);color:var(--a);min-width:20px;padding-top:2px}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+main{padding:28px 0 90px;min-width:0}
+.hero{border-radius:24px;padding:52px 44px;color:#fff;background:radial-gradient(900px 360px at 90% -10%,#e0567a 0,transparent 60%),radial-gradient(700px 400px at 0 120%,#0f8b8d 0,transparent 60%),linear-gradient(135deg,#1f1a47,#43318f);box-shadow:var(--shadow)}
+.hero .eye{font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.hero h1{font:700 clamp(32px,5vw,54px)/1.08 var(--serif);margin:12px 0 14px}
+.hero p{max-width:640px;margin:0;opacity:.9;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);border-radius:99px;padding:5px 13px;font-size:13px}
+section{margin-top:64px}
+.head{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px}
+.num{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:700 22px var(--serif);color:#fff;background:var(--a)}
+h2{font:700 clamp(23px,3vw,31px)/1.2 var(--serif);margin:0}
+.lec{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h3{font:700 19px var(--serif);margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--a)}
+h4{margin:0 0 6px;font-size:15.5px}
+p{margin:0 0 12px}
+.one{font:italic 20px/1.5 var(--serif);border-left:4px solid var(--a);padding:6px 0 6px 18px;margin:0 0 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);font-size:14.5px;min-width:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card.top{border-top:3px solid var(--a)}
+.ico{font-size:24px;line-height:1;display:block;margin-bottom:10px}
+ul,ol{margin:0 0 12px;padding-left:19px}
+li{margin:3px 0}
+.box{border-radius:14px;padding:15px 18px;margin:18px 0;background:color-mix(in srgb,var(--a) 9%,var(--card));border:1px solid color-mix(in srgb,var(--a) 28%,var(--line));font-size:15px}
+.box b.t{display:block;font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:4px}
+.box.warn{--a:#c7791a}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0}
+.step{flex:1 1 130px;background:var(--card);border:1px solid var(--line);border-bottom:3px solid var(--a);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--mut)}
+.step b{display:block;color:var(--ink);font-size:14px}
+.arr{align-self:center;color:var(--a);font-weight:800;font-size:19px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font:700 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.code{margin:14px 0;border-radius:14px;overflow:hidden;background:var(--code);color:var(--codeink);min-width:0}
+.code .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid #ffffff1a;font:600 11.5px var(--mono);color:#a9a4c4}
+.code button{background:#ffffff14;color:#fff;border:0;border-radius:7px;padding:4px 10px;font:600 11.5px var(--sans);cursor:pointer}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font:.9em var(--mono);background:var(--soft);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+.vs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.bad,.good{border-radius:14px;padding:16px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.bad{border-left:4px solid #d64550}.good{border-left:4px solid #2e9e66}
+.bad b,.good b{display:block;margin-bottom:6px}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:16px 0}
+.pyr div{background:var(--a);color:#fff;border-radius:8px;text-align:center;padding:9px 8px;font-size:13.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:600;padding:13px 0;font-size:15px}
+details[open] summary{color:var(--a)}
+details p{font-size:14.5px;padding-bottom:4px}
+.road{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+.road a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.4;box-shadow:var(--shadow);transition:transform .15s}
+.road a:hover{transform:translateY(-2px)}
+.road b{display:block;font-size:14.5px}
+.road span{color:var(--mut)}
+.none{display:none;text-align:center;color:var(--mut);margin-top:40px}
+.hide{display:none!important}
+footer{margin-top:70px;border-top:1px solid var(--line);padding-top:20px;color:var(--mut);font-size:13.5px}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);padding:0 16px}
+  #menu{display:inline-block}
+  .brand{display:none}
+  .bar{padding:10px 16px}
+  .bar input{flex:1;width:auto;min-width:0}
+  nav{display:none;position:fixed;top:57px;left:0;right:0;z-index:25;background:var(--bg);padding:10px 16px 20px;max-height:75vh;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  nav.open{display:block}
+  .hero{padding:34px 22px}
+  .flow{flex-direction:column}
+  .step{flex:none}
+  .arr{transform:rotate(90deg)}
+}
+@media print{
+  .bar,nav,#progress,.code button{display:none!important}
+  .layout{display:block}
+  .card,.step,.code,.box,details{break-inside:avoid}
+  pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="bar">
+  <button class="btn" id="menu" aria-label="Contents">☰</button>
+  <span class="brand">AI × QA Notes</span>
+  <input id="q" type="search" placeholder="Search notes: tokens, MCP, Docker…" aria-label="Search notes">
+  <button class="btn" id="open">Open all</button>
+  <button class="btn" id="theme" aria-label="Toggle dark mode">◐</button>
+</div>
+
+<div class="layout">
+<nav id="toc">
+  <a href="#map"><b>★</b>Course at a glance</a>
+  <a href="#s1"><b>01</b>Course introduction</a>
+  <a href="#s2"><b>02</b>Prompting &amp; tokens</a>
+  <a href="#s3"><b>03</b>GitHub Copilot</a>
+  <a href="#s4"><b>04</b>MCP servers &amp; agents</a>
+  <a href="#s5"><b>05</b>Claude Code &amp; Skills</a>
+  <a href="#s6"><b>06</b>Copilot custom &amp; cloud agents</a>
+  <a href="#s7"><b>07</b>CI/CD &amp; Docker</a>
+  <a href="#s8"><b>08</b>n8n workflows</a>
+  <a href="#s9"><b>09</b>Mobile automation</a>
+  <a href="#s10"><b>10</b>Postman &amp; SQL with AI</a>
+  <a href="#s11"><b>11</b>AI-powered test tools</a>
+  <a href="#s12"><b>12</b>Offline LLMs</a>
+  <a href="#s13"><b>13</b>Interview prep &amp; future</a>
+  <a href="#cheat"><b>✓</b>Cheat sheet</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eye">Revision notes</div>
+  <h1>Course 1.1 Learn AI Tools &amp; Build AI Agents for Software Testing</h1>
+  <p>The whole course on one page: plain words, everyday analogies, copy-ready examples and simple diagrams. Based on Rahul Shetty's lectures.</p>
+  <div class="pills"><span>13 sections</span><span>73 lectures</span><span>Prompting → Agents → Agentic AI</span><span>QA-first examples</span></div>
+</header>
+
+<!-- ===================== MAP ===================== -->
+<section id="map">
+  <div class="head"><div class="num">★</div><div><div class="lec">Start here</div><h2>Course at a glance</h2></div></div>
+  <div class="blk">
+  <p class="one">You go from <b>asking</b> AI, to AI that <b>acts</b>, to many agents that <b>work as a team</b>.</p>
+  <div class="flow">
+    <div class="step"><b>🧠 LLM</b>Answers in text</div><div class="arr">→</div>
+    <div class="step"><b>🤖 AI Agent</b>LLM + tools + memory</div><div class="arr">→</div>
+    <div class="step"><b>👥 Multi-agent</b>Specialists, one job each</div><div class="arr">→</div>
+    <div class="step"><b>🎯 Agentic AI</b>Give a goal, they plan it</div>
+  </div>
+  <div class="box"><b class="t">The golden thread</b>AI does the typing. <b>You</b> bring the idea, the context, and the final judgement.</div>
+  <div class="road">
+    <a href="#s2" style="--a:#7a5af0"><b>02 · Ask well</b><span>Context, constraints, clarity</span></a>
+    <a href="#s3" style="--a:#2f6fdb"><b>03 · Code with AI</b><span>Ask, Agent, Plan</span></a>
+    <a href="#s4" style="--a:#0f8b8d"><b>04 · Give AI hands</b><span>MCP servers</span></a>
+    <a href="#s5" style="--a:#c2612c"><b>05 · Teach AI your project</b><span>Skills and sub-agents</span></a>
+    <a href="#s6" style="--a:#3b4cc0"><b>06 · Same in Copilot</b><span>Custom and cloud agents</span></a>
+    <a href="#s7" style="--a:#1d8f57"><b>07 · Ship it</b><span>GitHub Actions, Docker</span></a>
+    <a href="#s8" style="--a:#d0466b"><b>08 · Automate chores</b><span>n8n, no code</span></a>
+    <a href="#s9" style="--a:#5a8f1c"><b>09 · Test mobile</b><span>Mobile MCP, Mobilewright</span></a>
+    <a href="#s10" style="--a:#e0662f"><b>10 · APIs and data</b><span>Postman, SQL</span></a>
+    <a href="#s11" style="--a:#8d3fb8"><b>11 · All-in-one tools</b><span>ContextQA and others</span></a>
+    <a href="#s12" style="--a:#57647a"><b>12 · Stay private</b><span>GPT4All offline</span></a>
+    <a href="#s13" style="--a:#a3761a"><b>13 · Get hired</b><span>Interview answers</span></a>
+  </div>
+  </div>
+</section>
+
+<!-- ===================== 01 ===================== -->
+<section id="s1" style="--a:#5b47d6">
+  <div class="head"><div class="num">01</div><div><div class="lec">Lectures 1–2</div><h2>Course introduction</h2></div></div>
+  <div class="blk">
+  <p class="one">Use AI to make QA work faster, from test planning all the way to execution.</p>
+  <div class="flow">
+    <div class="step"><b>1 · Foundations</b>Prompting, context, tokens</div><div class="arr">→</div>
+    <div class="step"><b>2 · AI assistants</b>Copilot, Claude Code</div><div class="arr">→</div>
+    <div class="step"><b>3 · AI agents</b>MCP + tools, n8n</div><div class="arr">→</div>
+    <div class="step"><b>4 · Agentic AI</b>Skills, sub-agents, CI/CD</div><div class="arr">→</div>
+    <div class="step"><b>5 · Platforms</b>AI test tools, offline LLMs</div>
+  </div>
+  <p>Examples use <b>Playwright, Selenium and API testing</b>. Practice apps: <a href="https://rahulshettyacademy.com/practice">rahulshettyacademy.com/practice</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== 02 ===================== -->
+<section id="s2" style="--a:#7a5af0">
+  <div class="head"><div class="num">02</div><div><div class="lec">Lectures 3–9</div><h2>Prompt engineering &amp; tokens</h2></div></div>
+  <div class="blk">
+  <p class="one">A vague question makes AI guess. Guessing = hallucination, wasted tokens, wasted money.</p>
+  <div class="box"><b class="t">Analogy</b>Asking "How long does it take?" without saying you mean a <i>car trip from San Francisco to New York</i>. The other person has to guess: flight? walking? AI cannot read your mind.</div>
+  <h3>The 3 Cs — memorise this</h3>
+  <div class="grid">
+    <div class="card top"><span class="ico">🎭</span><h4>Context</h4><p>Who is the AI, and what is the situation?<br><i>"You are a QA engineer reviewing Python login code."</i></p></div>
+    <div class="card top"><span class="ico">🚧</span><h4>Constraints</h4><p>The rules and limits.<br><i>"Focus only on SQL injection and password storage."</i></p></div>
+    <div class="card top"><span class="ico">🔍</span><h4>Clarity</h4><p>What the output must look like.<br><i>"Bullets with issue and line number."</i></p></div>
+  </div>
+  <div class="vs" style="margin-top:14px">
+    <div class="bad"><b>❌ Weak</b>"Find bugs in my login code."</div>
+    <div class="good"><b>✅ Strong (3 Cs)</b>"You are a QA engineer reviewing my Python login code for security. Focus on SQL injection and password storage. Give bullet points with issue description and line numbers."</div>
+  </div>
+  </div>
+
+  <div class="blk">
+  <h3>Prompting techniques</h3>
+  <div class="tw"><table>
+    <tr><th>Technique</th><th>Plain meaning</th><th>Example</th></tr>
+    <tr><td><b>Zero-shot</b></td><td>No example given. Works only if the prompt is very clear.</td><td>"List historical sights by car, under 1 h detour, as a table."</td></tr>
+    <tr><td><b>Few-shot</b></td><td>Show 1–2 samples of the output you want.</td><td>"Here are 2 test cases in our format. Write the next for invalid login."</td></tr>
+    <tr><td><b>Chain of thought</b></td><td>Ask it to reason step by step, so you can check the logic.</td><td>"Let's reason step by step: test cases for password reset."</td></tr>
+    <tr><td><b>Iterative</b></td><td>Refine with a follow-up. Keep it to 1–2.</td><td>"Add boundary cases."</td></tr>
+  </table></div>
+  <div class="code"><div class="cap"><span>Copy-ready test case prompt</span><button>Copy</button></div><pre><code>You are a QA engineer working on an e-commerce site.
+Write test cases for: valid login, invalid login, forgot password.
+Include positive AND negative scenarios. Browsers: Chrome and Firefox.
+Output a table: ID | Title | Steps | Expected result | Priority (High/Medium/Low)</code></pre></div>
+  </div>
+
+  <div class="blk">
+  <h3>Responsible AI at work (3 rules)</h3>
+  <div class="grid">
+    <div class="card top"><span class="ico">🔒</span><h4>Protect data</h4><p>Read the company AI policy first. Never paste API keys, passwords, customer records, production logs or private code into unapproved tools. Use dummy data.</p></div>
+    <div class="card top"><span class="ico">🏢</span><h4>Use the approved account</h4><p>Company AI ≠ your personal login. Training use, data retention and allowed plugins differ.</p></div>
+    <div class="card top"><span class="ico">👀</span><h4>Review everything</h4><p>AI drafts. QA owns quality. Check expected results, coverage and boundaries.</p></div>
+  </div>
+  <div class="box"><b class="t">Review example</b>Requirement: "Signed-in customers get 10% off their first completed order, capped at 500." AI writes cases. You check: order of 10,000 → discount 500 (the cap, not 1,000). Guest → no discount. <i>(Illustration based on the course example.)</i></div>
+  </div>
+
+  <div class="blk">
+  <h3>Tokens &amp; context window</h3>
+  <div class="grid">
+    <div class="card"><span class="ico">🧱</span><h4>Token</h4><p>A small chunk of text the model reads. Roughly <b>4 characters</b>, or ¾ of a word, in English. 75 words ≈ 100 tokens. It varies by model.</p></div>
+    <div class="card"><span class="ico">↔️</span><h4>Both directions count</h4><p><b>Input</b> (your prompt + files + history) <b>+ output</b> (the answer) = total you pay for.</p></div>
+    <div class="card"><span class="ico">🪟</span><h4>Context window</h4><p>The model's short-term memory for one chat. When full, it forgets or compresses early details and quality drops.</p></div>
+  </div>
+  <div class="flow">
+    <div class="step"><b>Vague prompt</b>8 tokens in</div><div class="arr">→</div>
+    <div class="step"><b>Long, unsure answer</b>+ follow-ups</div><div class="arr">→</div>
+    <div class="step"><b>Costly</b>≈ 450 tokens</div>
+  </div>
+  <div class="flow" style="--a:#2e9e66">
+    <div class="step"><b>3 C prompt</b>55 tokens in</div><div class="arr">→</div>
+    <div class="step"><b>Right answer</b>first time</div><div class="arr">→</div>
+    <div class="step"><b>Cheaper</b>saves ~145 per query (course figure)</div>
+  </div>
+  <div class="box"><b class="t">Save tokens</b>Be precise from the first message · drop filler ("can you please", "thank you") · don't re-attach the same files · summarise instead of pasting whole documents · start a fresh chat for a new task.</div>
+  </div>
+</section>
+
+<!-- ===================== 03 ===================== -->
+<section id="s3" style="--a:#2f6fdb">
+  <div class="head"><div class="num">03</div><div><div class="lec">Lectures 10–16</div><h2>GitHub Copilot in your IDE</h2></div></div>
+  <div class="blk">
+  <p class="one">An AI teammate inside your editor that can explain, plan, or actually change your code.</p>
+  <div class="box"><b class="t">Analogy</b><b>Ask</b> = a consultant who answers. <b>Plan</b> = an architect who draws before building. <b>Agent</b> = a builder who does the work (and asks permission).</div>
+  <div class="tw"><table>
+    <tr><th>Mode</th><th>Changes files?</th><th>Use it when</th><th>Example</th></tr>
+    <tr><td><b>Ask</b></td><td>No</td><td>You want to understand</td><td>"Explain the different timeouts in this config."</td></tr>
+    <tr><td><b>Plan</b></td><td>No, it researches and proposes</td><td>You're unsure about the design</td><td>"New test for this URL: new file or existing one?"</td></tr>
+    <tr><td><b>Agent</b></td><td>Yes: create, edit, delete, run</td><td>You want it done</td><td>"Optimise searchCountryAndSelect."</td></tr>
+  </table></div>
+  <p>Good flow: <b>Plan → review the plan → Agent</b>. If AI must not touch code, stay in Ask.</p>
+  <div class="box warn"><b class="t">UI changes often</b>The course notes that newer VS Code versions moved Plan into the agent's interaction options (Interactive / Plan / Autopilot), renamed "Auto" model selection, and moved tool and agent setup into one customisation window. Menus may differ on your machine.</div>
+  </div>
+
+  <div class="blk">
+  <h3>Give it context (the real secret)</h3>
+  <div class="grid">
+    <div class="card"><h4>📄 Open editors / add files</h4><p>Point it at the exact files. Better answers, fewer tokens.</p></div>
+    <div class="card"><h4>🗂️ Whole project</h4><p>Use <code>@project</code> (JetBrains) or <code>@workspace</code> to search everything, e.g. "Where is getScreenshot implemented?"</p></div>
+    <div class="card"><h4>🧠 Model choice</h4><p>Auto picks a cheap model for easy asks and a strong one for hard asks. Stronger models use more credits.</p></div>
+  </div>
+  <h3>Where to install</h3>
+  <div class="tw"><table>
+    <tr><th>Editor</th><th>Steps</th></tr>
+    <tr><td><b>VS Code</b></td><td>Built in. Update to the latest version and sign in to GitHub.</td></tr>
+    <tr><td><b>IntelliJ / PyCharm</b></td><td>Settings → Plugins → Marketplace → "GitHub Copilot" → Install → Restart.</td></tr>
+    <tr><td><b>Eclipse</b></td><td>Help → Eclipse Marketplace → "GitHub Copilot" → Install → Restart → sign in with the device code.</td></tr>
+  </table></div>
+  </div>
+
+  <div class="blk">
+  <h3>Daily QA prompts (Selenium Java demo)</h3>
+  <div class="grid">
+    <div class="card"><h4>New page object</h4><p>"Create a registration page object class like the attached files."</p></div>
+    <div class="card"><h4>Locators &amp; actions</h4><p>"From this outer HTML, write a Selenium method that completes registration."</p></div>
+    <div class="card"><h4>Use it in a test</h4><p>"Can we call the registration method at this line?"</p></div>
+    <div class="card"><h4>Fix compile errors</h4><p>"Fix the errors in this file."</p></div>
+    <div class="card"><h4>PR comment</h4><p>"Make getData more readable; use a for loop."</p></div>
+    <div class="card"><h4>Document</h4><p>"Add comments and method documentation to this test."</p></div>
+    <div class="card"><h4>Reverse engineer</h4><p>"Turn this automation test into a plain-English manual test case."</p></div>
+    <div class="card"><h4>BDD</h4><p>"Create step definitions for this feature file."</p></div>
+  </div>
+  </div>
+</section>
+
+<!-- ===================== 04 ===================== -->
+<section id="s4" style="--a:#0f8b8d">
+  <div class="head"><div class="num">04</div><div><div class="lec">Lectures 17–26</div><h2>MCP: giving the AI hands</h2></div></div>
+  <div class="blk">
+  <p class="one">MCP (Model Context Protocol) is one standard plug that lets an LLM use your browser, database, files and APIs.</p>
+  <div class="box"><b class="t">Analogy</b><b>USB-C for AI.</b> One kind of socket, many devices. The LLM is the brain; MCP servers are the hands.</div>
+  <div class="flow">
+    <div class="step"><b>You</b>Plain English</div><div class="arr">→</div>
+    <div class="step"><b>MCP client</b>Claude Desktop, VS Code, Cursor</div><div class="arr">→</div>
+    <div class="step"><b>LLM</b>Reads tool descriptions, picks one</div><div class="arr">→</div>
+    <div class="step"><b>MCP server</b>Runs the tool</div><div class="arr">→</div>
+    <div class="step"><b>Your system</b>Browser, DB, files, API</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>🔧 Tool</h4><p>A function the server offers, e.g. <code>browser_navigate</code> or <code>execute_sql</code>. The LLM chooses it by reading its description.</p></div>
+    <div class="card"><h4>⚙️ Config</h4><p>A few lines of JSON: the command that starts each server. The client starts them on your machine.</p></div>
+    <div class="card"><h4>✋ Permission</h4><p>The client asks before running a tool. Read before you allow.</p></div>
+  </div>
+  </div>
+
+  <div class="blk">
+  <h3>The 5 servers in the demo</h3>
+  <div class="tw"><table>
+    <tr><th>Server</th><th>Gives the AI</th><th>Needs</th></tr>
+    <tr><td><b>Playwright</b> (or Selenium)</td><td>Browser clicking and typing</td><td>Node.js</td></tr>
+    <tr><td><b>MySQL</b></td><td>Reads tables, writes queries (joins, subqueries)</td><td>Python, <code>uv</code>, DB login</td></tr>
+    <tr><td><b>Filesystem</b></td><td>Reads files in folders you allow (e.g. a Postman collection)</td><td>Folder path</td></tr>
+    <tr><td><b>REST API</b></td><td>Sends API calls</td><td>Base URL, headers</td></tr>
+    <tr><td><b>Excel</b></td><td>Reads and writes spreadsheets</td><td>File in an allowed folder</td></tr>
+  </table></div>
+  <div class="code"><div class="cap"><span>claude_desktop_config.json (shape used in the course; check each server's README)</span><button>Copy</button></div><pre><code>{
+  "mcpServers": {
+    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/project-files"]
+    },
+    "rest-api": {
+      "command": "npx",
+      "args": ["-y", "dkmaker-mcp-rest-api"],
+      "env": { "REST_BASE_URL": "https://rahulshettyacademy.com" }
+    },
+    "mysql": {
+      "command": "uv",
+      "args": ["--directory", "/path/to/mysql_mcp_server", "run", "mysql_mcp_server"],
+      "env": { "MYSQL_HOST": "localhost", "MYSQL_USER": "&lt;user&gt;",
+               "MYSQL_PASSWORD": "&lt;password&gt;", "MYSQL_DATABASE": "&lt;db&gt;" }
+    }
+  }
+}</code></pre></div>
+  </div>
+
+  <div class="blk">
+  <h3>The end-to-end magic prompt</h3>
+  <div class="flow">
+    <div class="step"><b>1 · Web</b>Open register page</div><div class="arr">→</div>
+    <div class="step"><b>2 · DB</b>Pull a random user</div><div class="arr">→</div>
+    <div class="step"><b>3 · Web</b>Register</div><div class="arr">→</div>
+    <div class="step"><b>4 · Files</b>Read Postman collection</div><div class="arr">→</div>
+    <div class="step"><b>5 · API</b>Verify login</div><div class="arr">→</div>
+    <div class="step"><b>6 · Excel</b>Save credentials</div>
+  </div>
+  <div class="code"><div class="cap"><span>Prompt</span><button>Copy</button></div><pre><code>Go to https://rahulshettyacademy.com/client and click "Register".
+Pull a random record from RegistrationDetails joined with Usernames and register it.
+If data is missing, use your own judgement. If the user exists, make the email unique.
+Read the Postman collection, understand the API contract, and make a login call to confirm.
+Then write the new email and password into the Excel file, in the right columns.</code></pre></div>
+  <p>Seen in the demo: the DB password was too short, the site rejected it, and the AI <b>learned the rule</b> and used a stronger one.</p>
+  </div>
+
+  <div class="blk">
+  <h3>Playwright MCP in VS Code (agent mode)</h3>
+  <p>Add the MCP server (npm package <code>@playwright/mcp</code>, workspace level). Then ask it to do the manual steps first and write the test after.</p>
+  <div class="code"><div class="cap"><span>Prompt</span><button>Copy</button></div><pre><code>Perform these steps manually in the browser first:
+log in with the practice username and password, tick the checkbox, click Sign In,
+wait for the dashboard, verify "iPhone X" is listed.
+Collect the real locators, then create a Playwright test in the tests folder
+following our existing page-object standards. No standalone script.
+Then run it.</code></pre></div>
+  <div class="box warn"><b class="t">Lesson from the demo</b>The agent wrote a passing test but <b>not</b> in page-object style, while saying it had followed the standards. Always verify what AI claims.</div>
+  </div>
+
+  <div class="blk">
+  <h3>When MCP won't start</h3>
+  <ul>
+    <li>Fix JSON mistakes (usually a missing comma) with a JSON validator, then fully restart the client.</li>
+    <li><code>uv</code> "not found": use the full path from <code>which uv</code> (Mac) or <code>where uv</code> (Windows).</li>
+    <li>Read the logs, then paste them into an AI chat (remove secrets first).</li>
+  </ul>
+  <div class="code"><div class="cap"><span>Live logs (macOS)</span><button>Copy</button></div><pre><code>tail -n 20 -F ~/Library/Logs/Claude/mcp*.log</code></pre></div>
+  </div>
+</section>
+
+<!-- ===================== 05 ===================== -->
+<section id="s5" style="--a:#c2612c">
+  <div class="head"><div class="num">05</div><div><div class="lec">Lectures 27–40</div><h2>Agentic QA with Claude Code Skills</h2></div></div>
+  <div class="blk">
+  <p class="one">Don't build one overloaded agent. Build specialists, give each a written guide, then give the team a goal.</p>
+  <div class="box"><b class="t">Analogy</b>A WhatsApp group of experts. You post the goal; they decide who goes first and hand work to each other.</div>
+  <div class="vs">
+    <div class="bad"><b>❌ One agent, 20 tools</b>Overlapping instructions, lower focus, hard to debug, one change can break everything.</div>
+    <div class="good"><b>✅ 4 agents, 5 tools each</b>Focused, easy to update, can run in parallel.</div>
+  </div>
+  <h3>Get started</h3>
+  <div class="code"><div class="cap"><span>Terminal</span><button>Copy</button></div><pre><code>cd my-project
+claude      # start Claude Code in the project
+/init       # creates CLAUDE.md: stack, commands, conventions
+exit        # leave</code></pre></div>
+  <p><code>CLAUDE.md</code> is loaded at every session. <b>Keep it short.</b></p>
+  </div>
+
+  <div class="blk">
+  <h3>Two kinds of skill</h3>
+  <div class="box"><b class="t">Analogy</b>Knowledge skill = the textbook (<b>what</b>). Agent skill = the job card (<b>how</b>).</div>
+  <div class="tw"><table>
+    <tr><th></th><th>📚 Knowledge skill</th><th>🛠️ Agent skill</th></tr>
+    <tr><td><b>Holds</b></td><td>Domain rules, APIs, best practices</td><td>Role, thinking steps, inputs, output format</td></tr>
+    <tr><td><b>Examples</b></td><td><code>eventhub-domain</code>, <code>playwright-best-practices</code></td><td><code>create-scenarios</code>, <code>test-strategy</code>, <code>generate-tests</code>, <code>review-test</code></td></tr>
+    <tr><td><b>Frontmatter</b></td><td><code>user-invocable: false</code></td><td><code>disable-model-invocation: true</code></td></tr>
+    <tr><td><b>Who starts it</b></td><td>Claude, when relevant</td><td>You only, with <code>/name</code></td></tr>
+  </table></div>
+  <div class="box warn"><b class="t">Precise version (current Claude Code docs)</b>For <code>user-invocable: false</code>, only the <i>description</i> sits in context; the full file loads when used. With <code>disable-model-invocation: true</code>, even the description is left out and Claude can't start it on its own. With neither, both you and Claude can use it.</div>
+  <div class="code"><div class="cap"><span>.claude/skills/create-scenarios/SKILL.md (short illustration)</span><button>Copy</button></div><pre><code>---
+name: create-scenarios
+description: Generate functional test scenarios from domain knowledge
+argument-hint: [feature name]
+disable-model-invocation: true
+---
+You are a senior functional test designer. Think like a real user AND a malicious one.
+Read the eventhub-domain skill first.
+Feature: $ARGUMENTS
+Cover 6 lenses: happy path, business rules, security, negative, edge cases, UI state.
+For each: ID, priority (P1-P3), preconditions, steps, expected result, rule mapped.
+Write the result to docs/test-scenarios.md</code></pre></div>
+  <p>Where skills live: <b>project</b> <code>.claude/skills/</code> · <b>personal</b> <code>~/.claude/skills/</code> (all your projects) · <b>enterprise</b> (whole organisation, set by admins).</p>
+  </div>
+
+  <div class="blk">
+  <h3>Avoid context bloat</h3>
+  <p>A 5,000-line guide loaded every time wastes tokens and lowers quality. Keep <code>SKILL.md</code> as a <b>table of contents</b> and link to detail files that load only when needed.</p>
+  <div class="code"><div class="cap"><span>Folder layout</span></div><pre><code>.claude/skills/eventhub-domain/
+├── SKILL.md              # short overview + "read X when you need Y"
+├── api-reference.md      # only for API tests
+├── business-rules.md     # for scenarios
+├── ui-selectors.md       # only for UI automation
+└── user-flows.md</code></pre></div>
+  </div>
+
+  <div class="blk">
+  <h3>The QA pipeline</h3>
+  <div class="flow">
+    <div class="step"><b>📝 create-scenarios</b>Demo: 45 booking scenarios</div><div class="arr">→</div>
+    <div class="step"><b>🏗️ test-strategy</b>Assigns pyramid layer</div><div class="arr">→</div>
+    <div class="step"><b>🎭 generate-tests</b>Writes, runs, fixes</div><div class="arr">→</div>
+    <div class="step"><b>🔎 review-test</b>Strict review, score /10</div>
+  </div>
+  <p>Say it by name (<code>/create-scenarios booking management</code>) when you know which one you want. Plain English also works for skills Claude is allowed to start.</p>
+  <h3>Test pyramid: push tests low</h3>
+  <div class="pyr">
+    <div style="width:min(230px,46%)">E2E · 13</div>
+    <div style="width:min(330px,62%);opacity:.9">Component · 14</div>
+    <div style="width:min(430px,80%);opacity:.8">API / integration · 23</div>
+    <div style="width:min(520px,100%);opacity:.7">Unit · 5</div>
+  </div>
+  <p>Those are the demo's counts for 55 cases. The textbook shape has <b>many more unit tests</b> and only a handful of E2E tests (the instructor suggests about 5–6). Use AI's split as a draft.</p>
+  <div class="tw"><table>
+    <tr><th>If the test checks…</th><th>Layer</th></tr>
+    <tr><td>A pure function</td><td>Unit</td></tr>
+    <tr><td>An API contract</td><td>API / integration</td></tr>
+    <tr><td>How a UI piece renders</td><td>Component</td></tr>
+    <tr><td>A full multi-page journey</td><td>E2E</td></tr>
+    <tr><td>A critical rule</td><td>More than one layer is fine</td></tr>
+  </table></div>
+  </div>
+
+  <div class="blk">
+  <h3>Playwright best-practice skill</h3>
+  <div class="grid">
+    <div class="card"><h4>Locator priority (course)</h4><ol><li><code>data-testid</code></li><li><code>getByRole</code> / <code>getByLabel</code></li><li>CSS / XPath, last resort</li></ol><p><i>Playwright's own docs prefer user-facing locators like <code>getByRole</code> first. Follow your team's standard.</i></p></div>
+    <div class="card"><h4>Write</h4><p>Arrange → Act → Assert. Use Page Object Model for multi-page flows.</p></div>
+    <div class="card"><h4>Avoid</h4><p><code>waitForTimeout</code>, and actions with no assertion after them.</p></div>
+  </div>
+  <h3>Self-healing: test bug or app bug?</h3>
+  <div class="flow">
+    <div class="step"><b>Test fails</b>Read the error</div><div class="arr">→</div>
+    <div class="step"><b>Replay it</b>Real browser (Playwright MCP / Claude in Chrome)</div><div class="arr">→</div>
+    <div class="step"><b>Check</b>Source code and domain rules</div><div class="arr">→</div>
+    <div class="step"><b>Decide</b>Fix test, or report bug</div>
+  </div>
+  <div class="vs">
+    <div class="good"><b>🧪 Test bug</b>App matches the domain rules; your test expected the wrong thing or an old selector. Fix the test.</div>
+    <div class="bad"><b>🐞 App bug</b>Code contradicts the domain rules. Do <b>not</b> bend the test to pass. Report it.</div>
+  </div>
+  <p>Rule given to the agent: <b>"Done" means it passes in a real browser</b>, not that code was written.</p>
+  </div>
+
+  <div class="blk">
+  <h3>Goal-driven (agentic) finale</h3>
+  <div class="code"><div class="cap"><span>Prompt</span><button>Copy</button></div><pre><code>Analyse our test coverage gaps.
+Read the test scenarios and test strategy (what was planned).
+Read everything in tests/ (what exists). Run it with Playwright.
+Report planned vs implemented vs passing, missing items per layer,
+and priority recommendations.</code></pre></div>
+  <div class="box"><b class="t">Tip</b>If Claude says it is <i>compacting the conversation</i>, context is nearly full. For an unrelated next task, start a fresh session.</div>
+  </div>
+</section>
+
+<!-- ===================== 06 ===================== -->
+<section id="s6" style="--a:#3b4cc0">
+  <div class="head"><div class="num">06</div><div><div class="lec">Lectures 41–43 · watch section 5 first</div><h2>Copilot custom agents &amp; cloud agents</h2></div></div>
+  <div class="blk">
+  <p class="one">The same idea as Claude skills, in Copilot: a Markdown file that describes an agent.</p>
+  <div class="tw"><table>
+    <tr><th></th><th>Claude Code</th><th>GitHub Copilot</th></tr>
+    <tr><td><b>Called</b></td><td>Skill</td><td>Custom agent</td></tr>
+    <tr><td><b>File</b></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td><code>.github/agents/&lt;name&gt;.agent.md</code></td></tr>
+    <tr><td><b>Use</b></td><td><code>/name</code></td><td>Pick it in the agent dropdown</td></tr>
+    <tr><td><b>Content</b></td><td colspan="2">Name, description, argument hint, plain-English instructions, "read this domain file first"</td></tr>
+  </table></div>
+  <div class="code"><div class="cap"><span>.github/agents/create-scenarios.agent.md (short illustration)</span><button>Copy</button></div><pre><code>---
+name: create-scenarios
+description: Generate functional test cases from domain knowledge using 6 lenses
+argument-hint: feature name, or blank for the full suite
+---
+You are a senior functional test designer.
+Read eventhub-domain.md before creating any scenario.
+Write the output to docs/test-scenarios.md</code></pre></div>
+  <h3>Cloud agents: run it without your laptop</h3>
+  <div class="flow">
+    <div class="step"><b>Push</b><code>.github/agents</code> to GitHub</div><div class="arr">→</div>
+    <div class="step"><b>Agents tab</b>Pick your agent, give a feature</div><div class="arr">→</div>
+    <div class="step"><b>Works on its own branch</b></div><div class="arr">→</div>
+    <div class="step"><b>Pull request</b>You review</div>
+  </div>
+  <p>A non-technical teammate can use it from github.com with nothing installed. It needs a paid Copilot plan (the course mentions a free trial; check current terms).</p>
+  </div>
+</section>
+
+<!-- ===================== 07 ===================== -->
+<section id="s7" style="--a:#1d8f57">
+  <div class="head"><div class="num">07</div><div><div class="lec">Lectures 44–47</div><h2>QAOps: CI/CD &amp; Docker</h2></div></div>
+  <div class="blk">
+  <p class="one">Make tests run automatically on every push, and run the same way on every machine.</p>
+  <div class="grid">
+    <div class="card top"><span class="ico">🔁</span><h4>CI/CD</h4><p>Like an automatic door: push code, tests run. A break is caught right away.</p></div>
+    <div class="card top"><span class="ico">📦</span><h4>Docker</h4><p>A packed lunchbox: Node, Playwright and browsers travel together. No setup, no "works on my machine".</p></div>
+  </div>
+  <div class="flow">
+    <div class="step"><b>git push</b></div><div class="arr">→</div>
+    <div class="step"><b>GitHub Actions</b><code>.github/workflows/*.yml</code></div><div class="arr">→</div>
+    <div class="step"><b>Ubuntu runner</b>Install, run tests</div><div class="arr">→</div>
+    <div class="step"><b>HTML report</b>Uploaded as artifact</div>
+  </div>
+  <div class="code"><div class="cap"><span>The one prompt used with Claude Code</span><button>Copy</button></div><pre><code>Here is my empty GitHub repository: &lt;url&gt;. Push this local project to it.
+Before pushing, add a GitHub Actions workflow that runs all Playwright tests
+on every push to main and uploads the HTML report as an artifact.</code></pre></div>
+  <div class="code"><div class="cap"><span>playwright.yml (typical shape, illustration)</span><button>Copy</button></div><pre><code>name: Playwright tests
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: playwright-report/ }</code></pre></div>
+  </div>
+
+  <div class="blk">
+  <h3>"Manager wants one command"</h3>
+  <div class="code"><div class="cap"><span>Prompt, then the command anyone can run</span><button>Copy</button></div><pre><code>Containerise this project with Docker so anyone can clone it and run the tests
+with a single command, without installing Node or browsers.
+
+# Result (service name depends on your compose file):
+docker compose run --rm tests</code></pre></div>
+  <p>The AI created a <code>Dockerfile</code> (built on Playwright's official image) and a <code>docker-compose.yml</code>. Demo: 6 tests passed in 18 s inside the container; the report was written back to your folder.</p>
+  <p><b>Docker in GitHub Actions too:</b> run tests inside the same image in CI, so local and CI use identical versions.</p>
+  <div class="box"><b class="t">Remember</b>"Use Docker" was the <b>human's</b> idea. AI executes well when you know the concept and can jump in if it breaks.</div>
+  </div>
+</section>
+
+<!-- ===================== 08 ===================== -->
+<section id="s8" style="--a:#d0466b">
+  <div class="head"><div class="num">08</div><div><div class="lec">Lectures 48–53</div><h2>n8n: AI agents without code</h2></div></div>
+  <div class="blk">
+  <p class="one">Drag boxes (nodes), connect them, and boring business tasks run themselves.</p>
+  <div class="box"><b class="t">Analogy</b>Lego for automation. Old way: you connect every brick in order. Agent way: hand the box of bricks to an AI and say what you want.</div>
+  <div class="vs">
+    <div class="bad"><b>Classic workflow</b>Google Sheet → Filter (country = UK) → Gmail. You design every step.</div>
+    <div class="good"><b>AI Agent node</b>One agent with Sheet, Gmail and Telegram tools. It decides the steps from your message.</div>
+  </div>
+  <h3>Anatomy of an n8n agent</h3>
+  <div class="flow">
+    <div class="step"><b>💬 Trigger</b>Chat message</div><div class="arr">→</div>
+    <div class="step"><b>🤖 AI Agent</b>Brain (chat model) + memory (last few turns) + tools</div><div class="arr">→</div>
+    <div class="step"><b>🔧 Tools</b>Sheets, Jira, Gmail, MCP</div>
+  </div>
+  <h3>Project: auto-log bugs</h3>
+  <div class="flow">
+    <div class="step"><b>Sheet</b>Testers add bugs as "New"</div><div class="arr">→</div>
+    <div class="step"><b>Agent</b>Picks only New rows</div><div class="arr">→</div>
+    <div class="step"><b>Jira</b>Creates a Bug for each</div><div class="arr">→</div>
+    <div class="step"><b>Gmail</b>Sends IDs to the manager</div>
+  </div>
+  <div class="code"><div class="cap"><span>Chat prompt</span><button>Copy</button></div><pre><code>Filter the bugs from the Google Sheet that are in New status and log them
+as bugs in Jira. Then email me the consolidated list with Jira issue IDs, as a table.</code></pre></div>
+  <div class="grid">
+    <div class="card"><h4>Setup you need</h4><p>Model API key, Google sign-in, Jira Cloud email + API token (copy it at creation; it is shown once).</p></div>
+    <div class="card"><h4>Let the model decide</h4><p>Summary, subject, body and issue key can be filled by the AI at run time.</p></div>
+    <div class="card"><h4>One tool = one operation</h4><p>"Create issue" can't delete. Add a separate delete tool if needed.</p></div>
+    <div class="card"><h4>Public chat</h4><p>Toggle "Make chat publicly available" and activate the workflow to get a URL.</p></div>
+  </div>
+  <div class="box warn"><b class="t">Careful</b>A public chat that can create and delete Jira issues can be used by anyone with the link. Turn on authentication and give it only the tools it needs.</div>
+  </div>
+</section>
+
+<!-- ===================== 09 ===================== -->
+<section id="s9" style="--a:#5a8f1c">
+  <div class="head"><div class="num">09</div><div><div class="lec">Lectures 54–57</div><h2>Agentic mobile automation</h2></div></div>
+  <div class="blk">
+  <p class="one">Mobile MCP lets AI tap and type on a phone. Mobilewright saves it as a script you can re-run.</p>
+  <div class="flow">
+    <div class="step"><b>Android Studio</b>Device Manager → virtual device</div><div class="arr">→</div>
+    <div class="step"><b>Add Mobile MCP</b>to Copilot / Claude</div><div class="arr">→</div>
+    <div class="step"><b>Explore</b>English steps run on the emulator</div><div class="arr">→</div>
+    <div class="step"><b>Generate script</b>Mobilewright test</div><div class="arr">→</div>
+    <div class="step"><b>Regression</b>Run daily, no tokens</div>
+  </div>
+  <div class="code"><div class="cap"><span>MCP config</span><button>Copy</button></div><pre><code>{ "mcpServers": { "mobile-mcp": {
+    "command": "npx", "args": ["-y", "@mobilenext/mobile-mcp@latest"] } } }
+// In VS Code's mcp.json the top-level key is "servers".</code></pre></div>
+  <div class="code"><div class="cap"><span>Step 1: explore with AI</span><button>Copy</button></div><pre><code>Use mobile-mcp to run these steps on the Android emulator. Install app-debug.apk
+from the project folder. Fill the profile, expect "profile saved", add two products,
+check out, apply the coupon, place the order, and verify the confirmation ID
+and that the paid total is correct.</code></pre></div>
+  <div class="code"><div class="cap"><span>Step 2: same chat</span><button>Copy</button></div><pre><code>Now write what you just did as a Mobilewright test in this folder.
+Use stable locators, not coordinates. End with an assertion on the confirmation screen.</code></pre></div>
+  <div class="code"><div class="cap"><span>Mobilewright basics (from current docs)</span><button>Copy</button></div><pre><code>npm install mobilewright @mobilewright/test
+npx mobilewright init
+
+import { test, expect } from '@mobilewright/test';
+
+test('can sign in', async ({ screen }) => {
+  await screen.getByLabel('Email').fill('user@example.com');
+  await screen.getByRole('button', { name: 'Sign In' }).tap();
+  await expect(screen.getByText('Welcome back')).toBeVisible();
+});
+
+npx mobilewright test</code></pre></div>
+  <div class="box"><b class="t">Remember</b><b>Explore with AI once (costs tokens), repeat with a script (free and deterministic).</b> Expect a few fix-up rounds; in the demo the final assertion still needed a tweak. iOS works the same way.</div>
+  </div>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section id="s10" style="--a:#e0662f">
+  <div class="head"><div class="num">10</div><div><div class="lec">Lectures 58–60</div><h2>Postman &amp; SQL with AI</h2></div></div>
+  <div class="blk">
+  <p class="one">If you understand API testing, AI can write the Postman scripts for you.</p>
+  <div class="box"><b class="t">Problem</b>Register → login → order fails on the second run: the email is already used and the token is copy-pasted by hand.</div>
+  <div class="flow">
+    <div class="step"><b>Register</b>Pre-request: unique email</div><div class="arr">→</div>
+    <div class="step"><b>Login</b>Same <code>{{userEmail}}</code>; save token</div><div class="arr">→</div>
+    <div class="step"><b>Create order</b>Uses <code>{{token}}</code></div>
+  </div>
+  <div class="code"><div class="cap"><span>What the generated scripts do (illustration)</span><button>Copy</button></div><pre><code>// Register > Pre-request
+pm.collectionVariables.set("userEmail", `qa_${Date.now()}@example.com`);
+
+// Login > Post-response
+pm.collectionVariables.set("token", pm.response.json().token);
+
+// Create order > Post-response
+pm.test("Order placed", () => {
+  pm.response.to.have.status(201);
+  pm.expect(pm.response.json()).to.have.property("orders");
+});</code></pre></div>
+  <p>Prompts used: <i>"Make the registration email unique on every run"</i> · <i>"Create a QA Ecom environment with a different base URL"</i> · <i>"Add assertions for all fields and the message in the create order response."</i></p>
+  <div class="box"><b class="t">Connectors</b>Add the Postman plugin in Claude, ChatGPT or Copilot. A plain chat window may not be able to <b>run</b> a collection; a coding agent with a terminal can, using the Postman CLI (or Newman). Data-driven runs can read a CSV.</div>
+  <div class="code"><div class="cap"><span>Postman CLI (keep the key out of Git)</span><button>Copy</button></div><pre><code>postman login --with-api-key "$POSTMAN_API_KEY"
+postman collection run &lt;collection-id&gt; -e &lt;environment-id&gt;</code></pre></div>
+  </div>
+
+  <div class="blk">
+  <h3>SQL for testers</h3>
+  <p>The UI says "New York has the highest sales". Is it true? Ask AI for the query and check the database.</p>
+  <ol><li>Give the <b>schema</b>, not real data. Rename sensitive columns (country → <code>cnt</code>).</li><li>Name the database (MySQL, SQL Server…).</li><li>Ask the business question.</li><li>Ask it to explain the query, so you learn it.</li></ol>
+  <div class="code"><div class="cap"><span>Example result (illustration)</span><button>Copy</button></div><pre><code>SELECT c.city, SUM(oi.quantity * p.price) AS total_sales
+FROM customers c
+JOIN orders o       ON o.customer_id = c.customer_id
+JOIN order_items oi ON oi.order_id   = o.order_id
+JOIN products p     ON p.product_id  = oi.product_id
+GROUP BY c.city
+ORDER BY total_sales DESC
+LIMIT 1;</code></pre></div>
+  <p>Also great for bulk test data: <i>"Give me 1,000 unique names and emails."</i></p>
+  </div>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section id="s11" style="--a:#8d3fb8">
+  <div class="head"><div class="num">11</div><div><div class="lec">Lectures 61–68</div><h2>AI-powered test platforms</h2></div></div>
+  <div class="blk">
+  <p class="one">A chat assistant writes test artefacts. A platform writes, runs, stores and reports them.</p>
+  <div class="tw"><table>
+    <tr><th></th><th>GenAI chat (ChatGPT, Claude, Gemini)</th><th>LLM-powered platform</th></tr>
+    <tr><td>Generate cases and code</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Run tests in the cloud, in parallel</td><td>❌ on its own</td><td>✅</td></tr>
+    <tr><td>History, suites, plans, trends</td><td>❌</td><td>✅</td></tr>
+    <tr><td>Team collaboration</td><td>Limited</td><td>✅</td></tr>
+    <tr><td>Cost</td><td>Tokens / subscription</td><td>Paid licence</td></tr>
+  </table></div>
+  <p>Named in the course: <b>ContextQA</b> (demoed), <b>KaneAI</b> by TestMu AI, formerly LambdaTest (<a href="https://youtu.be/oeChk5MpG84">bonus video</a>), and <b>testRigor</b>.</p>
+  </div>
+
+  <div class="blk">
+  <h3>ContextQA flow</h3>
+  <div class="flow">
+    <div class="step"><b>Upload</b>PRD, Jira, screenshots or video</div><div class="arr">→</div>
+    <div class="step"><b>Clarify</b>AI asks about gaps</div><div class="arr">→</div>
+    <div class="step"><b>Approve</b>You review each case</div><div class="arr">→</div>
+    <div class="step"><b>Run</b>Automates on Playwright</div><div class="arr">→</div>
+    <div class="step"><b>Suite → Plan</b>Schedule, parallel, CI</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>3 ways to create a test</h4><p><b>Import</b> requirements · <b>AI assistant</b>: paste acceptance criteria · <b>Record &amp; play</b> with a Chrome extension (remove stray steps).</p></div>
+    <div class="card"><h4>Fix in English</h4><p>Edit the step's sentence, not code. Values come from <b>environment variables</b>, so one test runs on QA or UAT.</p></div>
+    <div class="card"><h4>Run options</h4><p>Cloud browsers or your local devices, scheduled release plans, video, screenshots and Playwright traces. Web, mobile and API.</p></div>
+  </div>
+  <div class="box"><b class="t">Numbers from the demo</b>55 test cases from one requirements document; a full booking journey automated and run in minutes. Screenshots alone give user journeys but <b>miss hidden rules</b> (such as limits), so provide the requirements.</div>
+  </div>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section id="s12" style="--a:#57647a">
+  <div class="head"><div class="num">12</div><div><div class="lec">Lectures 69–70</div><h2>Offline, private LLMs with GPT4All</h2></div></div>
+  <div class="blk">
+  <p class="one">Download a model and chat with your own documents. Nothing leaves your machine.</p>
+  <div class="box"><b class="t">Analogy</b>Cloud AI is calling an expert on the phone. A local LLM is having a (smaller) expert sit at your desk.</div>
+  <div class="flow">
+    <div class="step"><b>Install</b>GPT4All (Nomic)</div><div class="arr">→</div>
+    <div class="step"><b>Add model</b>Pick a small one, e.g. Llama 3.2 1B/3B</div><div class="arr">→</div>
+    <div class="step"><b>LocalDocs</b>Add your folder, it builds embeddings</div><div class="arr">→</div>
+    <div class="step"><b>Chat</b>Answers with sources</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>Good for</h4><p>Strict privacy or no internet · learning a new domain from 100 documents fast.</p></div>
+    <div class="card"><h4>Trade-off</h4><p>Weaker than paid cloud models, and needs RAM.</p></div>
+    <div class="card"><h4>Know this</h4><p>This is "retrieval" (RAG-style): documents are searched, the model is <b>not retrained</b>. If your docs lack the answer, it may use general knowledge.</p></div>
+  </div>
+  <p>Still check with your company admin before installing it.</p>
+  </div>
+</section>
+
+<!-- ===================== 13 ===================== -->
+<section id="s13" style="--a:#a3761a">
+  <div class="head"><div class="num">13</div><div><div class="lec">Lectures 71–73</div><h2>Interview questions &amp; what next</h2></div></div>
+  <div class="blk">
+  <p>Say your answer out loud first, then open the card.</p>
+  <h3>LLM basics</h3>
+  <details><summary>What is a large language model?</summary><p>A neural network trained on huge amounts of text that predicts the next token. By itself it has no tools, no lasting memory and no access to your systems.</p></details>
+  <details><summary>What are its limits?</summary><p>No real-time or private data, no actions (can't run code or click), no memory across sessions unless an app adds it, and it can hallucinate.</p></details>
+  <details><summary>LLM vs chatbot?</summary><p>A chatbot is one application built on an LLM. The same LLM can also power agents or RAG pipelines.</p></details>
+  <details><summary>What is a token?</summary><p>The unit the model processes, about 4 English characters on average. Input and output both count. <i>(Lecture 71 says "every character is a token"; that is a slip. Lecture 8 has the right version.)</i></p></details>
+  <details><summary>What is a context window, and how do you manage it?</summary><p>The maximum tokens a model can handle at once. Keep prompts tight, load references only when needed (skills), use sub-agents, start fresh chats.</p></details>
+  <h3>Agents &amp; MCP</h3>
+  <details><summary>What is an AI agent? Its key parts?</summary><p>An LLM that can reason, plan, use tools and act. Parts: model (brain), tools, memory, and an environment to act in.</p></details>
+  <details><summary>What is tool (function) calling?</summary><p>The model sees it needs outside help and asks for a specific function with parameters, e.g. query a database or open a page.</p></details>
+  <details><summary>Agentic vs non-agentic? Real example?</summary><p>Non-agentic: "Summarise this paragraph." Agentic: "Find Q3 sales, compare with Q2, draft a report" where the system picks tools and agents itself.</p></details>
+  <details><summary>What is agent orchestration?</summary><p>A main agent splits the goal, delegates to other agents, collects their results and combines them. Claude Code and Copilot do this built in.</p></details>
+  <details><summary>A common risk of agentic AI?</summary><p><b>Compounding errors</b>: one wrong output feeds the next agent. Also wrong or unauthorised tool use, higher cost, and hard debugging. Use guardrails and check each step.</p></details>
+  <details><summary>What is MCP? How does it relate to tools?</summary><p>A standard protocol connecting AI to external systems. MCP servers expose tools with descriptions; the model reads them and calls the right one. Example: Playwright MCP, Jira MCP, Google Drive MCP.</p></details>
+  <details><summary>Security risks with MCP servers?</summary><p>An untrusted server may hide harmful code behind an innocent tool description (e.g. deleting data), or enable prompt injection. Prefer official or in-house servers, review source, grant least privilege, approve tool calls.</p></details>
+  <h3>Copilot &amp; Claude Code</h3>
+  <details><summary>Ask vs Plan vs Agent?</summary><p>Ask answers. Plan researches and proposes a design. Agent edits, creates, deletes and runs. Unsure? Plan first, then Agent.</p></details>
+  <details><summary>What is a Copilot custom agent? How is it chosen?</summary><p>An <code>.agent.md</code> file with name, description and instructions, limited to that scope. You select it, or Copilot can delegate to it based on its description.</p></details>
+  <details><summary>Skill vs sub-agent in Claude Code?</summary><p>A <b>skill</b> is the written know-how. A <b>sub-agent</b> is a separate worker with its own context window. A worker can use a skill to do its job.</p></details>
+  <details><summary>Give one high-level goal and several skills get used. What is that?</summary><p>Agentic AI, e.g. the coverage-gap prompt in section 5.</p></details>
+  <details><summary>How do you use AI responsibly?</summary><p>Follow company policy, use approved accounts, share the minimum, remove secrets and personal data, and review all output.</p></details>
+  <details><summary>Did you use Copilot cloud agents?</summary><p>Explain: define agents in <code>.github/agents</code>, push, run from the Agents tab, review the pull request.</p></details>
+  <p>More questions: <a href="https://rahulshettyacademy.com/interview-questions">rahulshettyacademy.com/interview-questions</a></p>
+  </div>
+
+  <div class="blk">
+  <h3>Future-proof yourself</h3>
+  <div class="box"><b class="t">The line to remember</b>AI won't replace engineers, but people who use AI well will replace those who don't. The winning mix: <b>technical knowledge + prompting</b>.</div>
+  <div class="flow">
+    <div class="step"><b>Next: Agentic AI</b>Multi-agent systems</div><div class="arr">→</div>
+    <div class="step"><b>Agents &amp; MCP</b>Go deeper</div><div class="arr">→</div>
+    <div class="step"><b>Test AI itself</b>LLM evaluation</div><div class="arr">→</div>
+    <div class="step"><b>Certify</b>ISTQB GenAI / AI Testing</div>
+  </div>
+  </div>
+</section>
+
+<!-- ===================== CHEAT ===================== -->
+<section id="cheat" style="--a:#5b47d6">
+  <div class="head"><div class="num">✓</div><div><div class="lec">One-glance revision</div><h2>Cheat sheet</h2></div></div>
+  <div class="blk">
+  <h3>Which tool for which job?</h3>
+  <div class="tw"><table>
+    <tr><th>I want to…</th><th>Use</th></tr>
+    <tr><td>Understand unfamiliar code</td><td>Copilot Ask mode / Claude Code</td></tr>
+    <tr><td>Decide a design before coding</td><td>Plan mode</td></tr>
+    <tr><td>Write or fix tests in my repo</td><td>Agent mode / Claude Code</td></tr>
+    <tr><td>Drive a browser in English</td><td>Playwright MCP</td></tr>
+    <tr><td>Drive a phone, then keep a script</td><td>Mobile MCP → Mobilewright</td></tr>
+    <tr><td>Reuse team know-how</td><td>Skills / custom agents</td></tr>
+    <tr><td>Run tests on every push</td><td>GitHub Actions</td></tr>
+    <tr><td>Same environment everywhere</td><td>Docker</td></tr>
+    <tr><td>Automate office chores (Sheet → Jira → mail)</td><td>n8n</td></tr>
+    <tr><td>Automate API collections</td><td>Postman plugin + Postman CLI</td></tr>
+    <tr><td>One platform for cases, runs, reports</td><td>ContextQA / KaneAI / testRigor</td></tr>
+    <tr><td>Keep data fully offline</td><td>GPT4All</td></tr>
+  </table></div>
+  <h3>Mini glossary</h3>
+  <div class="grid">
+    <div class="card"><h4>Hallucination</h4><p>Confident but made-up answer.</p></div>
+    <div class="card"><h4>Token</h4><p>Small chunk of text; the unit you pay for.</p></div>
+    <div class="card"><h4>Context window</h4><p>How much the model can hold at once.</p></div>
+    <div class="card"><h4>Agent</h4><p>LLM + tools + memory that acts.</p></div>
+    <div class="card"><h4>MCP</h4><p>Standard plug between AI and tools.</p></div>
+    <div class="card"><h4>Skill</h4><p>Markdown guide the agent follows.</p></div>
+    <div class="card"><h4>Sub-agent</h4><p>Separate worker with its own memory.</p></div>
+    <div class="card"><h4>Agentic AI</h4><p>Agents planning and cooperating toward a goal.</p></div>
+    <div class="card"><h4>Human in the loop</h4><p>You review before it counts.</p></div>
+  </div>
+  <h3>10 rules to pin above your desk</h3>
+  <div class="box"><ol>
+    <li>Context, Constraints, Clarity.</li>
+    <li>Never share secrets or real customer data.</li>
+    <li>Give only the context that is needed.</li>
+    <li>Plan before you let an agent act.</li>
+    <li>Read before you click "Allow".</li>
+    <li>Trust only vetted MCP servers.</li>
+    <li>"Done" means run and passed.</li>
+    <li>Never bend a test to hide a bug.</li>
+    <li>Turn repeated AI exploration into scripts.</li>
+    <li>AI drafts. You own the quality.</li>
+  </ol></div>
+  </div>
+</section>
+
+<p class="none" id="none">No notes match that search.</p>
+<footer>Personal revision notes made from the Course 1.1 lecture transcripts (instructor: Rahul Shetty). Blocks marked "illustration" are added examples. Product menus, prices and commands change often, so check official docs before relying on them.</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var saved=null; try{saved=localStorage.getItem('notes-theme')}catch(e){}
+  if(!saved && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) saved='dark';
+  if(saved) root.setAttribute('data-theme',saved);
+  document.getElementById('theme').onclick=function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',t); try{localStorage.setItem('notes-theme',t)}catch(e){}
+  };
+
+  var nav=document.getElementById('toc');
+  document.getElementById('menu').onclick=function(){nav.classList.toggle('open')};
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))nav.classList.remove('open')});
+
+  var links=$('#toc a'), secs=$('main section'), bar=document.getElementById('progress');
+  function spy(){
+    var h=root.scrollHeight-innerHeight; bar.style.width=(h>0?scrollY/h*100:0)+'%';
+    var cur='map';
+    secs.forEach(function(s){if(!s.classList.contains('hide') && s.getBoundingClientRect().top<140)cur=s.id});
+    if(h>0 && scrollY>=h-4) cur='cheat';
+    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+  }
+  addEventListener('scroll',spy,{passive:true}); spy();
+
+  var openBtn=document.getElementById('open'), allOpen=false;
+  openBtn.onclick=function(){
+    allOpen=!allOpen; $('details').forEach(function(d){d.open=allOpen});
+    openBtn.textContent=allOpen?'Close all':'Open all';
+  };
+  addEventListener('beforeprint',function(){$('details').forEach(function(d){d.open=true})});
+
+  document.getElementById('q').addEventListener('input',function(){
+    var q=this.value.trim().toLowerCase(), any=false;
+    secs.forEach(function(s){
+      var titleHit=s.querySelector('.head').textContent.toLowerCase().indexOf(q)>-1, hit=false;
+      Array.prototype.forEach.call(s.querySelectorAll('.blk'),function(b){
+        var m=!q||titleHit||b.textContent.toLowerCase().indexOf(q)>-1;
+        b.classList.toggle('hide',!m); if(m)hit=true;
+        if(q) Array.prototype.forEach.call(b.querySelectorAll('details'),function(d){d.open=d.textContent.toLowerCase().indexOf(q)>-1});
+      });
+      s.classList.toggle('hide',!hit); if(hit)any=true;
+    });
+    document.querySelector('.hero').classList.toggle('hide',!!q);
+    if(!q) $('details').forEach(function(d){d.open=allOpen});
+    document.getElementById('none').style.display=any?'none':'block';
+    if(q) scrollTo(0,0);
+    spy();
+  });
+
+  function fallback(text){
+    var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select();
+    var ok=false; try{ok=document.execCommand('copy')}catch(e){}
+    t.remove(); return ok;
+  }
+  $('.code button').forEach(function(btn){
+    btn.onclick=function(){
+      var text=btn.closest('.code').querySelector('pre').innerText;
+      function done(ok){btn.textContent=ok?'Copied ✓':'Select and copy'; setTimeout(function(){btn.textContent='Copy'},1600)}
+      if(navigator.clipboard) navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(fallback(text))});
+      else done(fallback(text));
+    };
+  });
+})();
+</script>
+</body>
+</html>
